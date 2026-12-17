@@ -1,0 +1,403 @@
+@import "tailwindcss";
+
+:root {
+  /* Shared ExamAssist identity: ivory surfaces, forest structure, lime signal. */
+  --paper: #eaffd0;
+  --paper-deep: #dff8be;
+  --ink: #0d0d0d;
+  --ink-soft: #42513b;
+  --line: #afc899;
+  --accent: #224f10;
+  --accent-strong: #224f10;
+  --accent-press: #173d0b;
+  --accent-soft: #d9f5b4;
+  --sun: #b0e454;
+  --sun-soft: #eaffd0;
+  --danger: #d92d20;
+  --on-accent: #ffffff;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-press: var(--accent-press);
+  --color-accent-soft: var(--accent-soft);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+  --color-danger: var(--danger);
+  --color-on-accent: var(--on-accent);
+
+  --font-display: var(--font-unbounded);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-jetbrains);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    caret-color: var(--accent);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  /* Long service names and mobile cards must never widen the document. */
+  :where(.home-page, .interior-page) :is(
+    .container-x,
+    .card,
+    .team-card,
+    .offer-panel,
+    .exam-row-inner,
+    .exam-identity,
+    .exam-body,
+    .exam-offer,
+    .interior-cta-inner,
+    .home-hero-copy,
+    .route-panel
+  ) {
+    min-width: 0;
+  }
+
+  :where(.home-page, .interior-page) :is(p, dd, li, a, button, span) {
+    overflow-wrap: break-word;
+  }
+
+  :where(.home-page, .interior-page) :is(h1, h2, h3) {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  /* Browser surfaces belong to the design */
+  ::selection {
+    background: var(--sun);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--paper-deep);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border: 2px solid var(--paper-deep);
+    border-radius: 999px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-unbounded), var(--font-manrope), system-ui,
+      sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-unbounded), var(--font-manrope), system-ui,
+      sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .label {
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .container-x {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2rem);
+  }
+
+  .section-y {
+    padding-block: clamp(4.5rem, 10vw, 8.5rem);
+  }
+
+  .measure {
+    max-width: 36rem;
+  }
+
+  /* Mono data fields — all numerals live here */
+  .data {
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  /* Yellow marker highlight */
+  .marker {
+    background: var(--sun);
+    border-radius: 0.3em;
+    padding-inline: 0.14em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Section fields — committed color owns whole regions */
+  .tint-gray {
+    background: var(--paper-deep);
+  }
+
+  .tint-green {
+    background: var(--accent-soft);
+  }
+
+  .tint-sun {
+    background: var(--sun-soft);
+  }
+
+  .field-green {
+    background: var(--accent);
+    color: var(--ink);
+  }
+
+  .field-green :focus-visible,
+  .btn-ink:focus-visible {
+    outline-color: var(--ink);
+  }
+
+  /* Chunky 3D press buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    padding: 0.9rem 1.6rem;
+    transition:
+      transform 0.12s ease-out,
+      box-shadow 0.12s ease-out,
+      background-color 0.15s ease-out;
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+  }
+
+  .btn-green {
+    background: var(--accent-strong);
+    color: var(--on-accent);
+    box-shadow: 0 4px 0 var(--accent-press);
+  }
+
+  .btn-green:hover:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 3px 0 var(--accent-press);
+  }
+
+  .btn-green:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--accent-press);
+  }
+
+  .btn-white {
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 0 4px 0 var(--ink);
+  }
+
+  .btn-white:hover:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 3px 0 var(--ink);
+  }
+
+  .btn-white:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+
+  .btn-ink {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 4px 0 #000000;
+  }
+
+  .btn-ink:hover:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 3px 0 #000000;
+  }
+
+  .btn-ink:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #000000;
+  }
+
+  .btn-sun {
+    background: var(--sun);
+    color: var(--ink);
+    box-shadow: 0 4px 0 var(--ink);
+  }
+
+  .btn-sun:hover:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 3px 0 var(--ink);
+  }
+
+  .btn-sun:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+
+  /* Sticker chips — depth by overlap, states glow from inside */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    transition:
+      box-shadow 0.15s ease-out,
+      background-color 0.15s ease-out;
+  }
+
+  .chip:hover {
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+
+  .chip-green {
+    background: var(--accent-soft);
+  }
+
+  .chip-sun {
+    background: var(--sun);
+  }
+
+  .chip-sun:hover {
+    background: var(--sun);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+
+  /* Exam logo plate — official logo sits on paper inside a sticker border */
+  .plate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 3.5rem;
+    padding-inline: 1rem;
+    border: 2px solid var(--ink);
+    border-radius: 24px;
+    background: var(--paper);
+  }
+
+  .plate-lg {
+    height: 4rem;
+    padding-inline: 1.25rem;
+  }
+
+  /* Cards — flat, rounded, glow from inside on hover, no drop shadows */
+  .card {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 24px;
+    transition: box-shadow 0.15s ease-out;
+  }
+
+  .card-glow:hover {
+    box-shadow: inset 0 0 0 3px var(--accent);
+  }
+
+  /* Chase light — the step LED */
+  .led {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--line);
+    transition:
+      background-color 0.3s ease-out,
+      box-shadow 0.3s ease-out;
+  }
+
+  .reveal-shown .led,
+  .led-on {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  /* Scroll reveal — visible by default (JS-off safe) */
+  .reveal {
+    transition:
+      opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  .reveal-shown {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
