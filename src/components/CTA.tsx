@@ -7,6 +7,7 @@ import { SITE } from "@/lib/site";
 
 interface CTAButtonProps {
   exam?: string;
+  message?: string;
   children?: React.ReactNode;
   className?: string;
   variant?: "primary" | "secondary" | "dark" | "field";
@@ -14,6 +15,7 @@ interface CTAButtonProps {
 
 export function CTAButton({
   exam,
+  message: customMessage,
   children,
   className = "",
   variant = "primary",
@@ -21,7 +23,9 @@ export function CTAButton({
   const locale = useLocale();
   const t = getDict(locale);
   const label = children ?? t.common.ctaTake;
-  const message = exam
+  const message = customMessage
+    ? customMessage
+    : exam
     ? `${t.common.greetingExam} ${exam}.`
     : t.common.greeting;
   const href = SITE.whatsapp
