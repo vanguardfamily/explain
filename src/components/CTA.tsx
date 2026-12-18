@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { getDict } from "@/i18n/translations";
 import { useLocale } from "@/lib/locale-context";
 import { SITE } from "@/lib/site";
@@ -22,11 +21,11 @@ export function CTAButton({
 }: CTAButtonProps) {
   const locale = useLocale();
   const t = getDict(locale);
-  const label = children ?? t.common.ctaTake;
+  const label = children ?? t.common.ctaWrite;
   const message = customMessage
     ? customMessage
     : exam
-    ? `${t.common.greetingExam} ${exam}.`
+    ? t.common.greetingExam(exam)
     : t.common.greeting;
   const href = SITE.whatsapp
     ? `https://wa.me/${SITE.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`
@@ -86,30 +85,5 @@ export function CTAButton({
     >
       {label}
     </a>
-  );
-}
-
-export function ExamLink({
-  href,
-  children,
-  className = "",
-}: {
-  href: string;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <Link
-      href={href}
-      className={
-        "group inline-flex items-center gap-2 text-sm font-bold text-ink transition-colors hover:text-accent-strong " +
-        className
-      }
-    >
-      {children}
-      <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
-        →
-      </span>
-    </Link>
   );
 }

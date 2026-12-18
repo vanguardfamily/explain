@@ -9,8 +9,7 @@ import { Header } from "@/components/Header";
 import { getDict } from "@/i18n/translations";
 import { LOCALES, DEFAULT_LOCALE, isLocale } from "@/lib/i18n";
 import { LocaleProvider } from "@/lib/locale-context";
-import { contactPhone, pageSeo, sameAsUrls } from "@/lib/seo";
-import { CITY_COUNTRY, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 const unbounded = Unbounded({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
@@ -61,15 +60,14 @@ export async function generateMetadata({
   const t = getDict(locale);
   return {
     metadataBase: new URL(SITE.url),
-    title: {
-      default: t.site.titleDefault,
-      template: `%s — ${SITE.name}`,
-    },
+    title: t.site.title,
     description: t.site.description,
-    ...pageSeo(locale, "/", t.site.ogTitle, t.site.description),
+    // Страница только по ссылке: закрыта от поисковиков.
     robots: {
-      index: true,
-      follow: true,
+      index: false,
+      follow: false,
+      nocache: true,
+      googleBot: { index: false, follow: false },
     },
   };
 }
@@ -88,44 +86,6 @@ export default async function RootLayout({
   const { locale } = await params;
   const current = isLocale(locale) ? locale : DEFAULT_LOCALE;
   const t = getDict(current);
-
-  const orgJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    name: SITE.name,
-    description: t.site.description,
-    url: SITE.url,
-    areaServed: [
-      ...SITE.cities.map((city) => ({
-        "@type": "City",
-        name: `${city}, ${CITY_COUNTRY[city] ?? "Казахстан"}`,
-      })),
-      ...[...new Set(SITE.cities.map((city) => CITY_COUNTRY[city] ?? "Казахстан"))].map(
-        (country) => ({ "@type": "Country", name: country }),
-      ),
-    ],
-    knowsLanguage: ["ru", "kk", "en"],
-    inLanguage: current,
-    ...(contactPhone()
-      ? {
-          telephone: contactPhone(),
-          contactPoint: [
-            {
-              "@type": "ContactPoint",
-              telephone: contactPhone(),
-              contactType: "customer service",
-              availableLanguage: ["ru", "kk", "en"],
-              areaServed: "KZ",
-            },
-          ],
-        }
-      : {}),
-    ...(SITE.email ? { email: SITE.email } : {}),
-    ...(process.env.NEXT_PUBLIC_LOGO_URL
-      ? { logo: process.env.NEXT_PUBLIC_LOGO_URL }
-      : {}),
-    ...(sameAsUrls().length > 0 ? { sameAs: sameAsUrls() } : {}),
-  };
 
   return (
     <html
@@ -149,10 +109,6 @@ export default async function RootLayout({
         </noscript>
       </head>
       <body className="flex min-h-full flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-        />
         <a
             href="#main"
             className="chip sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"

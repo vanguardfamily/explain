@@ -8,15 +8,16 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { getDict } from "@/i18n/translations";
-import { localPath } from "@/lib/i18n";
 import { useLocale } from "@/lib/locale-context";
 import { COUNTRIES } from "@/lib/site";
-import { CTAButton, ExamLink } from "./CTA";
+import { CTAButton } from "./CTA";
 
-export function HeroRoute() {
+/* Первый экран: бронь оплачена + интерактивный маршрут из 3 этапов. */
+export function ClientHero() {
   const locale = useLocale();
   const t = getDict(locale);
-  const stages = t.home.heroStages;
+  const c = t.client;
+  const stages = c.route.stages;
   const [active, setActive] = useState(0);
   const scene = useRef<HTMLDivElement>(null);
   const motionAllowed = useRef(false);
@@ -67,15 +68,11 @@ export function HeroRoute() {
     <section className="home-hero">
       <div className="container-x home-hero-grid">
         <div className="home-hero-copy">
-          <p className="hero-eyebrow"><span /> {t.home.eyebrow}</p>
+          <p className="hero-eyebrow"><span /> {c.label}</p>
           <h1>
-            <span className="hero-title-primary">{t.home.heroPrimary}</span>{" "}
-            <span className="hero-title-accent">
-              {t.home.heroAccent}
-            </span>{" "}
-            {t.home.heroTail}
+            <span className="hero-title-primary">{c.h1}</span>
           </h1>
-          <p className="hero-lede">{t.home.heroLede}</p>
+          <p className="hero-lede">{c.lede}</p>
           <ul
             className="hero-flags"
             aria-label={locale === "kk" ? "Жұмыс істейтін елдер" : "Страны работы"}
@@ -93,27 +90,11 @@ export function HeroRoute() {
               </li>
             ))}
           </ul>
-          <div className="hero-actions"><CTAButton>{t.common.ctaTake}</CTAButton><ExamLink href={localPath(locale, "/exams")}>{t.home.heroExamLink}</ExamLink></div>
-          <div className="hero-proof-wrap">
-            <dl className="hero-proof">
-              {t.site.stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt>{stat.value}</dt>
-                  <dd>{stat.label}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="hero-proof-signal" aria-hidden="true">
-              <span className="signal-orbit signal-orbit-a" />
-              <span className="signal-orbit signal-orbit-b" />
-              <span className="signal-core">+</span>
-              <span className="signal-marker signal-marker-a" />
-              <span className="signal-marker signal-marker-b" />
-            </div>
-          </div>
+          <div className="hero-actions"><CTAButton /></div>
+          <p className="mt-4 max-w-md text-sm text-ink-soft">{c.heroNote}</p>
         </div>
         <div className="route-panel">
-          <div className="route-topline"><span>{t.home.routeTopline}</span><span className="route-status"><i /> ExamAssist</span></div>
+          <div className="route-topline"><span>{c.route.topline}</span><span className="route-status"><i /> ExamAssist</span></div>
           <div className="route-viewport" onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
             <div className="route-sculpture" ref={scene} aria-hidden="true">
               <div className="route-orbit" />
@@ -135,11 +116,11 @@ export function HeroRoute() {
                   <span className="slab-indicator">↗</span>
                 </div>
               ))}
-              <div className="route-axis"><span>{t.home.routeStart}</span><span>{t.home.routeEnd}</span></div>
+              <div className="route-axis"><span>{c.route.start}</span><span>{c.route.end}</span></div>
             </div>
           </div>
           <div className="route-information">
-            <div className="route-controls" role="group" aria-label={t.home.routeControlsLabel}>
+            <div className="route-controls" role="group" aria-label={c.route.controlsLabel}>
               {stages.map((stage, index) => (
                 <button
                   key={stage.n}
@@ -154,7 +135,7 @@ export function HeroRoute() {
               ))}
             </div>
             <div className="route-description" id="route-description" aria-live="polite" aria-atomic="true"><p>{stages[active].text}</p></div>
-            <p className="route-instruction">{t.home.routeInstruction} <span aria-hidden="true">↗</span></p>
+            <p className="route-instruction">{c.route.instruction} <span aria-hidden="true">↗</span></p>
           </div>
         </div>
       </div>
