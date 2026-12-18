@@ -4,11 +4,8 @@ import { JetBrains_Mono, Manrope, Unbounded } from "next/font/google";
 import "../globals.css";
 import "../home.css";
 import "../interior.css";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { getDict } from "@/i18n/translations";
 import { LOCALES, DEFAULT_LOCALE, isLocale } from "@/lib/i18n";
-import { LocaleProvider } from "@/lib/locale-context";
 import { SITE } from "@/lib/site";
 
 const unbounded = Unbounded({
@@ -60,8 +57,7 @@ export async function generateMetadata({
   const t = getDict(locale);
   return {
     metadataBase: new URL(SITE.url),
-    title: t.site.title,
-    description: t.site.description,
+    title: t.title,
     // Страница только по ссылке: закрыта от поисковиков.
     robots: {
       index: false,
@@ -85,7 +81,6 @@ export default async function RootLayout({
 }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   const current = isLocale(locale) ? locale : DEFAULT_LOCALE;
-  const t = getDict(current);
 
   return (
     <html
@@ -109,19 +104,9 @@ export default async function RootLayout({
         </noscript>
       </head>
       <body className="flex min-h-full flex-col">
-        <a
-            href="#main"
-            className="chip sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
-          >
-            {t.common.skip}
-          </a>
-        <LocaleProvider locale={current}>
-          <Header />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <Footer locale={current} />
-        </LocaleProvider>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
         {GA_ID && (
           <>
             <Script
