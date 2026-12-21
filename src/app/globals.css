@@ -255,6 +255,8 @@ html[lang="kk"] :is(h1, h2, h3, .display, .bk-title) { font-weight: 850; }
 .on-sun .art { --af: #fff; }
 .art-f { fill: var(--af); transform: translate(3px, 3px); }
 .art-s { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.art-dark .art-f { fill: currentColor; transform: none; }
+.art-dark .art-m .art-s { stroke: var(--sun); stroke-width: 2.5; }
 .art.wait .art-s { opacity: 0; }
 .art.wait .art-f { opacity: 0; }
 .art.in .art-s { stroke-dasharray: 1; animation: art-draw 0.9s cubic-bezier(0.3, 0, 0.2, 1) both; }
