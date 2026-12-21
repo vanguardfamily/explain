@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BeforeAfter } from "@/components/BeforeAfter";
 import { Contacts } from "@/components/Contacts";
-import { ExamGuide } from "@/components/ExamGuide";
+import { ExamBody } from "@/components/ExamBody";
+import { ExamLogo } from "@/components/ExamLogo";
+import { QuickTools } from "@/components/QuickTools";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader, type NavItem } from "@/components/SiteHeader";
 import { SpeakingGuide } from "@/components/SpeakingGuide";
@@ -33,9 +34,10 @@ export default async function ExamPage({ params }: Props) {
 
   const nav: NavItem[] = [
     { id: "exam", label: "Экзамен" },
-    { id: "checklist", label: "Чеклист" },
-    { id: "prep", label: "До и после" },
+    { id: "materials", label: "Подготовка" },
+    { id: "checklist", label: "Перед экзаменом" },
     ...(page.speaking ? [{ id: "speaking", label: "Speaking & Writing" }] : []),
+    { id: "after", label: "До и после" },
     { id: "contact", label: "Контакты" },
   ];
   const others = PAGES.filter((p) => p.slug !== page.slug);
@@ -45,24 +47,32 @@ export default async function ExamPage({ params }: Props) {
       <SiteHeader nav={nav} />
 
       <section className="border-b-2 border-ink">
-        <div className="container-x py-[clamp(2.5rem,6vw,4.5rem)]">
+        <div className="container-x py-[clamp(2rem,5vw,3.75rem)]">
           <Link href="/" className="flex w-fit text-sm font-semibold text-accent hover:underline">
             ← Все экзамены
           </Link>
-          <p className="chip chip-green mt-6 !py-1.5 !text-sm">✅ Бронь подтверждена</p>
-          <h1 className="mt-4 text-[clamp(2.2rem,5vw,3.75rem)]">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {page.logos.map((l) => (
+              <ExamLogo key={l.alt} logo={l} size="lg" />
+            ))}
+          </div>
+          <h1 className="mt-5 text-[clamp(2rem,4.5vw,3.25rem)]">
             Гид по <span className="marker">{page.title}</span>
           </h1>
-          <p className="mt-4 max-w-xl text-ink-soft">
-            Всё по полочкам: информация об экзамене, чеклист и правила, что будет до и после
-            {page.speaking ? ", а также полное руководство по Speaking и Writing" : ""}.
+          <p className="mt-3 max-w-xl text-ink-soft">
+            Всё по полочкам: об экзамене, официальная подготовка, чеклист перед тестом
+            {page.speaking ? ", Speaking и Writing" : ""} — и что будет после.
           </p>
+          <div className="mt-8">
+            <QuickTools slug={page.slug} />
+          </div>
         </div>
       </section>
 
-      <ExamGuide examIds={page.exams} />
-      <BeforeAfter examIds={page.exams} />
-      {page.speaking ? <SpeakingGuide variant={page.speaking} step="04" /> : null}
+      <ExamBody
+        examIds={page.exams}
+        speaking={page.speaking ? <SpeakingGuide variant={page.speaking} /> : undefined}
+      />
 
       <Contacts />
 

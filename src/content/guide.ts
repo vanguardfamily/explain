@@ -14,6 +14,7 @@ export const CONTACTS = {
 /* Страницы экзаменов: клиент выбирает одну из 4 кнопок на главной. */
 export interface ExamPage {
   slug: string;
+  logos: { src?: string; text?: string; alt: string }[];
   title: string;
   subtitle: string;
   exams: string[];
@@ -23,6 +24,7 @@ export interface ExamPage {
 export const PAGES: ExamPage[] = [
   {
     slug: "toefl",
+    logos: [{ src: "/logos/toefl.svg", alt: "TOEFL" }],
     title: "TOEFL",
     subtitle: "iBT · формат 2026",
     exams: ["toefl"],
@@ -30,6 +32,7 @@ export const PAGES: ExamPage[] = [
   },
   {
     slug: "duolingo",
+    logos: [{ src: "/logos/duolingo-english-test.svg", alt: "Duolingo English Test" }],
     title: "Duolingo",
     subtitle: "English Test",
     exams: ["det"],
@@ -37,12 +40,17 @@ export const PAGES: ExamPage[] = [
   },
   {
     slug: "csca",
+    logos: [{ src: "/logos/csca.png", alt: "CSCA" }],
     title: "CSCA",
     subtitle: "Поступление в Китай",
     exams: ["csca"],
   },
   {
     slug: "gmat-gre",
+    logos: [
+      { text: "GMAT", alt: "GMAT" },
+      { text: "GRE", alt: "GRE" },
+    ],
     title: "GMAT / GRE",
     subtitle: "MBA и магистратура",
     exams: ["gmat", "gre"],
@@ -385,55 +393,190 @@ export const TOEFL_TASKS = [
   },
 ];
 
-export const PRONUNCIATION = [
-  {
-    mistake: "Звук /TH/ как /d/ или /t/ — «ze, dis, tink»",
-    fix: "Прижмите язык к зубам: /ð/ — с голосом (the, this), /θ/ — без голоса (think, three).",
-  },
-  {
-    mistake: "Путаница /L/ и /R/ — light/right, rice/lice",
-    fix: "/L/ — кончик языка у зубов. /R/ — язык ничего не касается и загибается назад. Практика: «really late» × 10.",
-  },
-  {
-    mistake: "«Проглатывание» конца слова — thin(k), tha(t), goo(d)",
-    fix: "Произносите последний согласный чётко: thinK, thaT, gooD. Замедлитесь на финале.",
-  },
-  {
-    mistake: "Слишком быстрая речь — проверяющий не понимает",
-    fix: "Оптимум — 130–150 слов в минуту. Чёткость важнее скорости. Делайте паузы между фразами.",
-  },
-];
 
-export const CONNECTORS = [
-  { group: "Добавление", words: ["In addition,", "Furthermore,", "Moreover,"] },
-  { group: "Противопоставление", words: ["On the other hand,", "However,", "In contrast,"] },
-  { group: "Причина / следствие", words: ["As a result,", "Therefore,", "Consequently,"] },
-  { group: "Пример / вывод", words: ["For instance,", "In conclusion,", "To sum up,"] },
-];
 
-export const TIPS = [
-  { title: "Техника shadowing", text: "Слушайте подкаст или TED Talk и сразу повторяйте с задержкой 0,5 секунды. Лучшие материалы: NPR, BBC 6 Minute English, TED‑Ed. 10 минут в день — разница через 2 недели." },
-  { title: "Записывайте себя", text: "Запишитесь на диктофон и прослушайте через 30 минут: какие звуки неправильные, где лишние паузы, сколько раз говорите «um». Записывайте прогресс каждые 3 дня." },
-  { title: "Linked speech — говорите слитно", text: "“want to” → “wanna”, “going to” → “gonna”, “kind of” → “kinda”. В естественной речи слова сливаются — это повышает оценку за беглость." },
-  { title: "Вместо «um» — пауза", text: "Слова-паразиты выдают неуверенность. Замените их паузой 0,5–1 секунды или фразами “Well…”, “Let me think about that…”, “That’s an interesting question…”." },
-  { title: "Структура короткого ответа", text: "Пара секунд на мысль → мнение → аргумент → пример → короткий вывод. Не превышайте отведённое время." },
-  { title: "Алгоритм Duolingo", text: "ИИ оценивает чёткость, темп и непрерывность. Продолжаете говорить без пауз — оценка растёт. Паузы и заминки ИИ считывает как неуверенность." },
-  { title: "Техника дыхания", text: "Вдох — только между фразами: “I believe / that studying abroad / is incredibly beneficial / because it broadens your perspective.” Дышите животом." },
-  { title: "Тренируйтесь у зеркала", text: "Наблюдение за губами и языком ускоряет постановку звуков. Включите видео “American accent” и повторяйте движения — так формируется моторная память." },
-  { title: "Один целевой акцент", text: "Американский: CNN, NPR, TED‑Ed. Британский: BBC News, British Council. Выберите одного диктора и не смешивайте акценты." },
-  { title: "Интонация", text: "В вопросе голос повышается ↗ в конце, в утверждении — понижается ↘. Слушайте подкасты и обращайте внимание на мелодику фраз." },
-  { title: "Ударение в словах", text: "Двусложные существительные — ударение на 1‑й слог: PREsent, TAble. Глаголы — на 2‑й: preSENT, reCORD. Практика: PERfect (прил.) vs perFECT (гл.)." },
-  { title: "Темп 130–150 слов/мин", text: "Слишком быстро — непонятно, слишком медленно — низкий балл. Произнесите “The quick brown fox jumps over the lazy dog” и засеките: цель — 8–10 раз в минуту." },
-  { title: "Транскрипция (МФА)", text: "Записывайте транскрипцию новых слов: word /wɜːrd/, though /ðoʊ/, through /θruː/. Cambridge Dictionary и Merriam‑Webster показывают её, Forvo — живое произношение." },
-  { title: "5 минут в день — минимум", text: "Повторяйте слова, пока чистите зубы, слушайте подкаст на прогулке, перед сном — пара заданий. 5 минут лучше, чем ноль." },
-  { title: "За 24 часа до экзамена", text: "Не перегружайтесь — отдохните. Утром поговорите по‑английски 5 минут, чтобы разогреться. Проверьте микрофон. На первом задании — вдох и спокойствие." },
-];
 
-export const APPS = [
-  { icon: "🎙", name: "ELSA Speak", text: "ИИ проверяет произношение", url: "https://elsaspeak.com" },
-  { icon: "🗣", name: "Speechling", text: "Тренер отвечает голосом", url: "https://speechling.com" },
-  { icon: "🔍", name: "YouGlish", text: "Произношение из YouTube", url: "https://youglish.com" },
-  { icon: "🌍", name: "Forvo", text: "Живое произношение людей", url: "https://forvo.com" },
-];
 
 export const TYPING_URL = "https://blindtyping.com";
+
+
+/* ---------- Официальная подготовка (по экзаменам) ---------- */
+
+export interface PrepLink {
+  title: string;
+  note: string;
+  url: string;
+  kind: "video" | "official";
+  free?: boolean;
+}
+
+export const PREP: Record<string, PrepLink[]> = {
+  det: [
+    { kind: "video", title: "Содержимое экзамена DET", note: "Что вас ждёт на экзамене", url: "https://youtu.be/VttOg1fbsa8" },
+    { kind: "video", title: "Установка телефона", note: "Как правильно разместить вторую камеру", url: "https://youtu.be/iUoD3HtkZco" },
+    { kind: "video", title: "Сканирование комнаты", note: "Как показать комнату оператору", url: "https://youtu.be/drzzC6fzO9c" },
+    { kind: "video", title: "Сканирование ушей", note: "Важный момент прокторинга", url: "https://youtu.be/DnDQVrzWhxg" },
+    { kind: "official", title: "Официальный сайт Duolingo English Test", note: "Описание теста, требования, покупка", url: "https://englishtest.duolingo.com" },
+  ],
+  toefl: [
+    { kind: "video", title: "Правила и рекомендации TOEFL", note: "Общий обзор перед экзаменом", url: "https://youtu.be/xPvzUh3vu2k" },
+    { kind: "video", title: "Установка приложения TOEFL", note: "Технические шаги перед экзаменом", url: "https://www.youtube.com/watch?v=2LA5j2AI8PE" },
+    { kind: "video", title: "Проверка личности", note: "Верификация перед стартом", url: "https://www.youtube.com/watch?v=c4CLkfr9J-k" },
+    { kind: "video", title: "Настройка второй камеры", note: "Как правильно установить телефон", url: "https://www.youtube.com/watch?v=vXJao7t2px0" },
+    { kind: "video", title: "Ошибки, которые нельзя повторять", note: "Изучите до экзамена", url: "https://www.youtube.com/watch?v=oy2fh-Rhm0E" },
+    { kind: "official", title: "Официальная подготовка TOEFL", note: "Материалы и практика от ETS", url: "https://www.ets.org/toefl/test-takers/ibt/prepare.html" },
+  ],
+  gmat: [
+    { kind: "official", free: true, title: "GMAT Official Starter Kit", note: "70 реальных вопросов + 2 полных пробных экзамена", url: "https://www.mba.com/gmatfocusprep" },
+    { kind: "official", free: true, title: "Official Practice Exams 1 и 2", note: "Тот же алгоритм, тайминг и шкала, что на экзамене", url: "https://mba.com/exams-and-exam-prep/gmat-exam-prep/gmat-official-practice-exams-and-questions" },
+    { kind: "official", title: "Вся официальная подготовка GMAT", note: "Official Guide, банки вопросов, экзамены 3–6", url: "https://www.mba.com/prep-for-the-exam" },
+  ],
+  gre: [
+    { kind: "official", free: true, title: "POWERPREP Online", note: "2 бесплатных пробных теста в формате GRE", url: "https://www.ets.org/gre/powerprep" },
+    { kind: "official", title: "Официальная подготовка GRE", note: "Разбор секций, примеры вопросов и эссе", url: "https://www.ets.org/gre/prepare" },
+  ],
+  csca: [
+    { kind: "official", title: "Официальный сайт CSCA", note: "Даты сессий, предметы, регистрация и результаты", url: "https://www.csca.cn" },
+  ],
+};
+
+/* ---------- Регистрация и покупка экзамена ---------- */
+
+export interface RegStep {
+  title: string;
+  text: string;
+  tip?: string;
+}
+
+export interface Registration {
+  examId: string;
+  name: string;
+  url: string;
+  urlLabel: string;
+  prepare: string[];
+  steps: RegStep[];
+  mistakes: string[];
+}
+
+export const REGISTRATION: Record<string, Registration[]> = {
+  duolingo: [
+    {
+      examId: "det",
+      name: "Duolingo English Test",
+      url: "https://englishtest.duolingo.com",
+      urlLabel: "englishtest.duolingo.com",
+      prepare: ["Паспорт", "Банковская карта для оплаты", "Компьютер с камерой и микрофоном", "Телефон (вторая камера)"],
+      steps: [
+        { title: "Откройте официальный сайт", text: "Перейдите на englishtest.duolingo.com и нажмите Get started / Sign up.", tip: "Вводите адрес вручную — остерегайтесь поддельных сайтов." },
+        { title: "Создайте аккаунт", text: "Зарегистрируйтесь через почту или Google. Имя указывайте латиницей — точно как в паспорте." },
+        { title: "Купите тест", text: "Нажмите Buy test, оплатите $70 банковской картой. Квитанция придёт на почту." },
+        { title: "Установите приложение", text: "Скачайте официальное приложение Duolingo English Test на компьютер и проверьте камеру, микрофон и звук." },
+        { title: "Пройдите тест в удобное время", text: "Дату выбирать не нужно — тест сдаётся в любое время, когда вы готовы." },
+        { title: "Получите результат", text: "Результат приходит примерно через 48 часов. Отправка баллов в университеты — из личного кабинета." },
+      ],
+      mistakes: ["Имя в аккаунте не совпадает с паспортом", "Покупка теста на неофициальном сайте", "Не проверили технику до начала"],
+    },
+  ],
+  toefl: [
+    {
+      examId: "toefl",
+      name: "TOEFL iBT",
+      url: "https://www.ets.org/mytoefl",
+      urlLabel: "ets.org/mytoefl",
+      prepare: ["Паспорт", "Банковская карта (Visa / Mastercard)", "Электронная почта", "Компьютер для Home Edition"],
+      steps: [
+        { title: "Создайте ETS-аккаунт", text: "Зайдите на ets.org/mytoefl и нажмите Create account. Имя и дата рождения — точно как в паспорте, латиницей." },
+        { title: "Начните регистрацию", text: "В личном кабинете выберите Register for a test → TOEFL iBT." },
+        { title: "Выберите формат", text: "Home Edition (из дома) или тестовый центр. Для Home Edition проверьте требования к компьютеру и комнате." },
+        { title: "Выберите дату и время", text: "Выберите свободный слот в календаре. Популярные даты разбирают заранее — бронируйте за 2–3 недели." },
+        { title: "Оплатите", text: "Оплатите картой. Стоимость зависит от страны — итог виден перед оплатой." },
+        { title: "Проверьте подтверждение", text: "На почту придёт письмо с датой и инструкциями. Пройдите проверки, которые ETS просит выполнить до экзамена." },
+      ],
+      mistakes: ["Опечатка в имени — с ней не допустят к экзамену", "Не прошли проверку оборудования для Home Edition", "Оставили бронь на последний момент"],
+    },
+  ],
+  "gmat-gre": [
+    {
+      examId: "gmat",
+      name: "GMAT",
+      url: "https://www.mba.com",
+      urlLabel: "mba.com",
+      prepare: ["Паспорт", "Банковская карта", "Электронная почта"],
+      steps: [
+        { title: "Создайте аккаунт на mba.com", text: "Нажмите Sign in / Register и заполните профиль. Имя — точно как в паспорте." },
+        { title: "Выберите Schedule the exam", text: "В личном кабинете перейдите к записи на GMAT." },
+        { title: "Выберите формат", text: "Онлайн из дома ($300) или тестовый центр ($275)." },
+        { title: "Выберите дату и время", text: "Выберите удобный слот. Для центра — ближайший город." },
+        { title: "Оплатите и получите подтверждение", text: "После оплаты придёт письмо с деталями записи." },
+      ],
+      mistakes: ["Имя в профиле не совпадает с паспортом", "Не проверили требования к онлайн-формату"],
+    },
+    {
+      examId: "gre",
+      name: "GRE",
+      url: "https://www.ets.org/mygre",
+      urlLabel: "ets.org/mygre",
+      prepare: ["Паспорт", "Банковская карта", "Электронная почта"],
+      steps: [
+        { title: "Создайте ETS-аккаунт", text: "На ets.org/mygre нажмите Create account. Имя — точно как в паспорте." },
+        { title: "Выберите Register / Find test centers", text: "Выберите GRE General Test." },
+        { title: "Выберите формат", text: "GRE at Home или тестовый центр." },
+        { title: "Выберите дату и время", text: "Выберите свободный слот." },
+        { title: "Оплатите $249", text: "После оплаты придёт подтверждение на почту." },
+      ],
+      mistakes: ["Опечатка в имени", "Не проверили требования GRE at Home к комнате и компьютеру"],
+    },
+  ],
+  csca: [
+    {
+      examId: "csca",
+      name: "CSCA",
+      url: "https://www.csca.cn",
+      urlLabel: "csca.cn",
+      prepare: [
+        "Загранпаспорт — единственный принимаемый документ",
+        "Цифровое фото на белом фоне",
+        "Личная почта (один аккаунт = один кандидат)",
+        "Карта, WeChat Pay или Alipay",
+      ],
+      steps: [
+        { title: "Узнайте требования университета", text: "Уточните, какие предметы и на каком языке нужны вашей программе.", tip: "Математику, физику и химию можно сдавать на китайском или английском." },
+        { title: "Создайте аккаунт на csca.cn", text: "Нажмите Sign Up вверху сайта (переключатель китайский / английский — рядом). Используйте личную почту, которой будете пользоваться долго." },
+        { title: "Заполните профиль", text: "Имя — точно как в загранпаспорте. Загрузите фото по требованиям сайта." },
+        { title: "Выберите предметы и сессию", text: "Отметьте нужные предметы, язык и дату сессии. Даты регистрации публикуются на главной странице csca.cn." },
+        { title: "Оплатите", text: "450 ¥ за один предмет или 700 ¥ за два и более — картой, WeChat Pay или Alipay." },
+        { title: "Скачайте допуск", text: "После подтверждения скачайте admission ticket и сохраните подтверждение оплаты." },
+      ],
+      mistakes: ["Регистрация на неофициальном сайте", "Имя не совпадает с паспортом", "Пропустили окно регистрации"],
+    },
+  ],
+};
+
+/* ---------- Правила прокторинга (общая страница) ---------- */
+
+export const PROCTOR = {
+  wear: [
+    { icon: "👕", title: "Тёмная одежда", text: "Однотонная, с закрытой шеей." },
+    { icon: "👂", title: "Открытые уши", text: "Волосы убраны, уши видны камере." },
+    { icon: "⌚", title: "Без аксессуаров", text: "Снимите часы, серьги, украшения." },
+    { icon: "🧢", title: "Без головных уборов", text: "Кроме религиозных — по правилам экзамена." },
+  ],
+  need: [
+    { icon: "🪪", title: "Паспорт", text: "Оригинал, данные совпадают с регистрацией." },
+    { icon: "💻", title: "Компьютер", text: "Камера, микрофон, динамики — проверены заранее." },
+    { icon: "📱", title: "Телефон", text: "Заряд от 80% — если нужна вторая камера." },
+    { icon: "📶", title: "Интернет", text: "Проводной или сильный Wi‑Fi." },
+    { icon: "🚪", title: "Комната", text: "Тихая, закрытая дверь, хороший свет." },
+    { icon: "🧹", title: "Чистый стол", text: "Только ноутбук и подставка для телефона." },
+  ],
+  rules: [
+    { icon: "🎯", title: "В центре кадра", text: "Вы всё время видны камере." },
+    { icon: "👀", title: "Взгляд на экран", text: "Не смотрите по сторонам и вниз." },
+    { icon: "🤫", title: "Тишина", text: "Не говорите и не шепчите вне speaking-заданий." },
+    { icon: "📝", title: "Без записей", text: "Если правила экзамена прямо их не разрешают." },
+    { icon: "🙈", title: "Камеру не закрывать", text: "Ничем и никогда." },
+    { icon: "🧍", title: "Вы один в комнате", text: "Рядом не должно быть других людей." },
+    { icon: "🚫", title: "Не выходить из кадра", text: "До окончания теста." },
+    { icon: "✋", title: "Руки и лицо открыты", text: "Не закрывайте рот, глаза и уши." },
+  ],
+};

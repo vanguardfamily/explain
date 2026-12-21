@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ExamLogo } from "@/components/ExamLogo";
 import { GiftBook } from "@/components/GiftBook";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -15,12 +16,6 @@ interface Props {
   params: Promise<{ locale: string }>;
 }
 
-const PAGE_ICON: Record<string, string> = {
-  toefl: "🔵",
-  duolingo: "🟢",
-  csca: "🇨🇳",
-  "gmat-gre": "🎓",
-};
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
@@ -89,11 +84,15 @@ export default async function HomePage({ params }: Props) {
                     (i === 0 ? "!bg-sun" : "")
                   }
                 >
-                  <span className="flex items-start justify-between">
-                    <span className="text-3xl" aria-hidden="true">{PAGE_ICON[p.slug]}</span>
+                  <span className="flex items-start justify-between gap-3">
+                    <span className="flex flex-wrap gap-2">
+                      {p.logos.map((l) => (
+                        <ExamLogo key={l.alt} logo={l} size="sm" />
+                      ))}
+                    </span>
                     <span
                       aria-hidden="true"
-                      className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-paper transition-colors group-hover:bg-ink group-hover:text-paper"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-paper transition-colors group-hover:bg-ink group-hover:text-paper"
                     >
                       →
                     </span>
