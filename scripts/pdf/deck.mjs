@@ -28,7 +28,7 @@ h2{font-size:38px;margin-bottom:10px}
 .addon{background:var(--forest);color:var(--paper);border-radius:22px;padding:20px 26px;display:grid;grid-template-columns:1fr auto;gap:4px 20px;margin-bottom:12px;align-items:center}
 .addon b{font-size:23px}.addon p{font-size:18px;color:#d2e9ba;line-height:1.4}
 .addon .d{font-size:36px;color:var(--sun);grid-row:1/3;grid-column:2}
-.fees li{display:flex;justify-content:space-between;gap:24px;font-size:19px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fees li{display:flex;justify-content:space-between;gap:24px;font-size:19px;padding:7px 0;border-bottom:1px solid var(--line)}
 .fees b{white-space:nowrap}
 .tip{position:absolute;left:64px;right:64px;bottom:62px;background:var(--sun);border-radius:18px;padding:16px 24px;font-size:19px;font-weight:700}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 38px;margin-top:26px}
@@ -56,7 +56,8 @@ h2{font-size:38px;margin-bottom:10px}
 .checks li:before{content:"";position:absolute;left:0;top:18px;width:22px;height:22px;border:2.5px solid var(--forest);border-radius:7px}
 .rules{padding:0;display:grid;grid-template-columns:1fr 1fr}
 .rules>div:not(.foot){padding:56px 64px}
-.rules li{font-size:24px;line-height:1.4;padding:15px 0;border-bottom:1px solid rgba(13,13,13,.18)}
+.rules li{font-size:24px;line-height:1.35;padding:12px 0;display:flex;align-items:center;gap:26px}
+.rules svg{width:74px;height:74px;flex:none;overflow:visible}.rules path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.rules path.f{fill:var(--sun);stroke:none;transform:translate(3px,3px)}.rules .y path.f{fill:#fff}
 .rules .y{background:var(--sun)}
 .help{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:36px}
 .help>div{border-radius:24px;padding:28px;background:var(--paper)}
@@ -70,13 +71,15 @@ h2{font-size:38px;margin-bottom:10px}
 .cta{display:inline-block;margin-top:22px;background:var(--sun);color:var(--ink);padding:16px 26px;border-radius:99px;font-weight:800;font-size:19px}
 `;
 const money = (p, v) => (p.currency === "$" ? `$${v}` : `${v} ¥`);
-export default function deck(e, page, { SUPPORT, PRICES_CHECKED, CONTACTS, INDEPENDENT }, pub) {
+export default function deck(e, page, { SUPPORT, PRICES_CHECKED, CONTACTS, INDEPENDENT, ART, artFor }, pub) {
   const logo = page.logos.find((l) => l.src) && page.exams.length === 1 ? page.logos[0] : null;
   const img = logo ? `<img src="data:image/${logo.src.endsWith("svg") ? "svg+xml" : "png"};base64,${readFileSync(pub + logo.src).toString("base64")}">` : `<span class="d">${e.short}</span>`;
   let n = 1;
   const foot = () => `<div class="foot"><span>ExamAssist, гид по ${e.short}</span><span>${++n}</span></div>`;
   const p = e.pricing;
   const li = (a) => a.map((x) => `<li>${x}</li>`).join("");
+  const pic = (n) => `<svg viewBox="0 0 64 64">${ART[n].f.map((d) => `<path class="f" d="${d}"/>`).join("")}${[...ART[n].s, ...(ART[n].m ?? [])].map((d) => `<path d="${d}"/>`).join("")}</svg>`;
+  const rules = (a) => a.map((x) => `<li>${pic(artFor(x))}<span>${x}</span></li>`).join("");
   const s = [];
   s.push(`<section class="page cover"><div><span class="plate">${img}</span><h1>${e.name}</h1><p>${e.lead}</p></div>
   <div class="ticket"><div class="t"><b>ExamAssist</b><span class="d">Главное за минуту</span></div><dl>${e.facts.map((f) => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join("")}</dl></div></section>`);
@@ -87,7 +90,7 @@ export default function deck(e, page, { SUPPORT, PRICES_CHECKED, CONTACTS, INDEP
   s.push(`<section class="page"><h2>${e.tasksTitle}: что будет и как отвечать</h2>
   <ul class="tasks" style="grid-template-columns:repeat(${e.tasks.length === 4 ? 2 : 3},1fr)">${e.tasks.map((t) => `<li><b>${t.title}</b><small>${[t.group, t.meta].filter(Boolean).join(", ")}</small><p>${t.text}</p><p class="how">${t.how}</p></li>`).join("")}</ul>${foot()}</section>`);
   s.push(`<section class="page forest"><h2>Чеклист</h2><p class="sub">Распечатайте страницу и отмечайте готовое.</p><div class="checks">${e.checklist.map((c) => `<div><h3>${c.when}</h3><ul>${li(c.items)}</ul></div>`).join("")}</div>${foot()}</section>`);
-  s.push(`<section class="page rules"><div class="y"><h2>Можно</h2><ul>${li(e.allowed)}</ul></div><div><h2>Нельзя</h2><ul>${li(e.banned)}</ul></div>${foot()}</section>`);
+  s.push(`<section class="page rules"><div class="y"><h2>Можно</h2><ul>${rules(e.allowed)}</ul></div><div><h2>Нельзя</h2><ul>${rules(e.banned)}</ul></div>${foot()}</section>`);
   s.push(`<section class="page"><h2>Как вас сопровождает ExamAssist</h2><p class="sub">Помогаем до экзамена и после него.</p><div class="help">${SUPPORT.map((x) => `<div><h3>${x.title}</h3><ul>${li(x.items)}</ul></div>`).join("")}</div>${foot()}</section>`);
   s.push(`<section class="page"><h2>Справочно: сколько берёт организатор</h2><p class="sub">Вы платите сами на официальном сайте, не нам. Проверено: ${PRICES_CHECKED}, точную сумму покажут при оплате.</p>
   <div class="price"><div class="bases">${p.bases.map((b) => `<div><span>${b.label}</span><span class="d">${money(p, b.price)}</span></div>`).join("")}</div>

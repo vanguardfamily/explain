@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Art } from "@/components/Art";
 import { ExamLogo } from "@/components/ExamLogo";
+import { FlipBook } from "@/components/FlipBook";
 import { Footer } from "@/components/Footer";
 import { GiftBook } from "@/components/GiftBook";
 import { Header } from "@/components/Header";
@@ -13,11 +15,11 @@ import { waLink } from "@/lib/wa";
 export const metadata: Metadata = { title: { absolute: "Ваш гид по экзамену, ExamAssist" } };
 
 const PATH = [
-  ["После брони", "Выберите дату вместе с техническим специалистом и запишитесь на экзамен"],
-  ["Экзамен назначен", "Скачайте приложения и подтвердите личность"],
-  ["До экзамена", "Смотрите видео, разбирайте задания, приходите на пробный прогон"],
-  ["Накануне", "Проверьте технику и комнату по чеклисту"],
-  ["После", "Получите результат и отправьте его в вуз"],
+  ["calendar", "После брони", "Выберите дату вместе с техническим специалистом и запишитесь на экзамен"],
+  ["apps", "Экзамен назначен", "Скачайте приложения и подтвердите личность"],
+  ["play", "До экзамена", "Смотрите видео, разбирайте задания, приходите на пробный прогон"],
+  ["list", "Накануне", "Проверьте технику и комнату по чеклисту"],
+  ["cert", "После", "Получите результат и отправьте его в вуз"],
 ];
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -31,7 +33,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <p className="flex items-center gap-2 font-bold text-sun"><Icon name="check" size={24} /> Бронь подтверждена</p>
             <h1 className="mt-4 text-[clamp(1.75rem,3.4vw,2.6rem)]">Спасибо за доверие! Начнём с вашего экзамена</h1>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-paper/85">Выберите тест. Внутри запись, приложения, видео, правила и чеклист.</p>
-            <a href="#gift" className="mt-8 inline-flex min-h-11 items-center gap-2 font-bold text-sun underline underline-offset-4">Получите подарок: книга по произношению</a>
+            <a href="#gift" className="mt-9 flex w-fit items-center gap-6 rounded-2xl bg-accent-press py-5 pl-6 pr-7 transition-colors hover:bg-ink/40">
+              <FlipBook />
+              <span><b className="block text-lg leading-snug text-sun">Получите подарок</b><span className="mt-1 block leading-snug">Книга по произношению</span></span>
+            </a>
           </div>
           <ul className="grid gap-3">
             {PAGES.map((p) => (
@@ -55,10 +60,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="wrap">
           <h2 className="text-[clamp(1.5rem,2.8vw,2.2rem)]">Ваш путь к сертификату</h2>
           <ol className="mt-10 grid md:grid-cols-5">
-            {PATH.map(([t, d], i) => (
-              <li key={t} className="relative border-l-[3px] border-accent pb-8 pl-6 last:pb-0 md:border-l-0 md:border-t-[3px] md:pb-0 md:pl-0 md:pr-6 md:pt-7">
+            {PATH.map(([a, t, d], i) => (
+              <li key={t} className="group relative border-l-[3px] border-accent pb-8 pl-6 last:pb-0 md:border-l-0 md:border-t-[3px] md:pb-0 md:pl-0 md:pr-6 md:pt-7">
                 <span className={"absolute -left-[11px] top-0 h-[19px] w-[19px] rounded-full border-[3px] border-accent md:-top-[11px] md:left-0 " + (i === 0 ? "bg-sun" : "bg-paper")} aria-hidden="true" />
-                <h3 className="text-base leading-none md:leading-tight">{t}</h3>
+                <Art name={a} size={60} className="mb-4" />
+                <h3 className="text-base leading-tight">{t}</h3>
                 <p className="mt-2 leading-snug text-ink-soft">{d}</p>
               </li>
             ))}

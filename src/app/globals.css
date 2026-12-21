@@ -242,6 +242,55 @@
   .noscroll::-webkit-scrollbar { display: none; }
 }
 
+/* ---------- Рисунки и анимация ---------- */
+.art { --af: var(--sun); overflow: visible; }
+.on-sun .art { --af: #fff; }
+.art-f { fill: var(--af); transform: translate(3px, 3px); }
+.art-s { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.art.wait .art-s { opacity: 0; }
+.art.wait .art-f { opacity: 0; }
+.art.in .art-s { stroke-dasharray: 1; animation: art-draw 0.9s cubic-bezier(0.3, 0, 0.2, 1) both; }
+.art.in .art-m .art-s { animation-delay: 0.45s; }
+.art.in .art-f { animation: art-fill 0.6s 0.35s ease-out both; }
+.art-m { transform-box: fill-box; transform-origin: center; }
+.group:hover .art-m { animation: art-nudge 0.6s ease-in-out; }
+@keyframes art-draw { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@keyframes art-fill { from { opacity: 0; transform: translate(0, 0); } to { opacity: 1; } }
+@keyframes art-nudge { 30% { transform: translateY(-3px) rotate(-5deg); } 65% { transform: translateY(1px) rotate(3deg); } }
+
+.scene-glow { opacity: 0.2; animation: glow 5s ease-in-out infinite; }
+.scene-view { animation: view 1.6s linear infinite; }
+.scene-rec { animation: rec 2s ease-in-out infinite; }
+.scene-blink { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
+@keyframes glow { 50% { opacity: 0.32; } }
+@keyframes view { to { stroke-dashoffset: -24; } }
+@keyframes rec { 50% { opacity: 0.25; } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+
+.flip { display: block; width: 104px; height: 68px; flex: none; perspective: 420px; }
+.flip-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(24deg); }
+.flip-in::before { content: ""; position: absolute; inset: -3px -4px -5px; border-radius: 6px; background: var(--sun); }
+.flip-p { position: absolute; top: 0; display: flex; width: 50%; height: 100%; background: #fff; }
+.flip-p.l { left: 0; border-radius: 4px 0 0 4px; flex-direction: column; justify-content: center; gap: 6px; padding: 0 9px; box-shadow: inset -7px 0 9px -7px rgb(13 30 5 / 0.35); }
+.flip-p.r { right: 0; border-radius: 0 4px 4px 0; align-items: center; justify-content: center; gap: 4px; padding: 0 9px; box-shadow: inset 7px 0 9px -7px rgb(13 30 5 / 0.35); }
+.flip-p i { display: block; height: 3px; border-radius: 2px; background: var(--line); }
+.flip-p i:nth-child(2) { width: 75%; }
+.flip-p i:nth-child(4) { width: 55%; }
+.flip-p b { width: 4px; border-radius: 3px; background: var(--accent); height: 34%; animation: eq 1.5s ease-in-out infinite alternate; }
+.flip-p b:nth-child(2) { height: 60%; animation-delay: -0.4s; }
+.flip-p b:nth-child(3) { height: 42%; animation-delay: -0.9s; }
+.flip-p b:nth-child(4) { height: 66%; animation-delay: -1.2s; }
+.flip-leaf { position: absolute; inset: 0 0 0 50%; transform-style: preserve-3d; transform-origin: left; animation: flip 4.5s cubic-bezier(0.45, 0, 0.3, 1) infinite; }
+.flip-leaf .flip-p { inset: 0; width: 100%; backface-visibility: hidden; }
+.flip-leaf .r { flex-direction: column; align-items: stretch; gap: 6px; }
+.flip-leaf .back { flex-direction: row; align-items: center; gap: 4px; transform: rotateY(180deg); }
+@keyframes flip { 0%, 25% { transform: rotateY(0); } 65%, 100% { transform: rotateY(-180deg); } }
+@keyframes eq { to { transform: scaleY(0.55); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-leaf, .flip-p b, .scene * { animation: none !important; }
+}
+
 /* ---------- Gift book (3D, animated) ---------- */
 .book-scene {
   --bw: clamp(200px, 52vw, 270px);
