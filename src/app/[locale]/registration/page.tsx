@@ -19,7 +19,7 @@ export default async function RegistrationHub({ params }: { params: Promise<{ lo
         <div className="wrap grid gap-10 pb-16 pt-8 lg:grid-cols-2 lg:gap-16 lg:pb-24">
           <div>
             <h1 className="text-[clamp(1.75rem,4vw,3rem)]">На какой экзамен записываемся?</h1>
-            <p className="mt-4 max-w-md text-lg leading-relaxed text-paper/85">Покажем каждый шаг: аккаунт, дата, подтверждение.</p>
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-paper/85">Покажем каждый шаг: аккаунт, запись, подтверждение. Дату выбирайте вместе с техническим специалистом.</p>
           </div>
           <ul className="grid gap-3">
             {PAGES.map((p) => (

@@ -8,7 +8,7 @@ import { Icon } from "./Icon";
 const TOOLS = [
   { href: "/registration", icon: "ticket", title: "Как записаться на экзамен", text: "Пошагово для каждого теста" },
   { href: "/rules", icon: "shield", title: "Правила прокторинга", text: "Что надеть, что можно и нельзя" },
-  { href: "/typing", icon: "keyboard", title: "Быстрая печать", text: "Проверка скорости и тренажёр" },
+  { href: "/typing", icon: "keyboard", title: "Быстрая печать", text: "Бесплатный тренажёр для Writing" },
   { href: "/gift", icon: "down", title: "Книга в подарок", text: "Произношение, на русском и казахском" },
 ];
 

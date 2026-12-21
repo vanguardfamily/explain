@@ -75,7 +75,7 @@ export function ExamGuide({ page }: { page: ExamPage }) {
         <div className="wrap pt-8">
           <Link href="/typing" className="flex items-center gap-4 rounded-2xl bg-white p-5 hover:text-accent">
             <Icon name="keyboard" size={28} className="text-accent" />
-            <span className="flex-1 leading-snug"><b>Печатаете медленно?</b> <span className="text-ink-soft">Проверьте скорость за минуту и начните тренироваться</span></span>
+            <span className="flex-1 leading-snug"><b>Печатаете медленно?</b> <span className="text-ink-soft">10 минут в день на тренажёре, и Writing успеете дописать</span></span>
             <Icon name="arrow" />
           </Link>
         </div>
