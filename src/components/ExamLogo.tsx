@@ -1,24 +1,11 @@
-/* Логотип экзамена на светлой плашке. Для экзаменов без файла — фирменный текст. */
-export function ExamLogo({
-  logo,
-  size = "md",
-}: {
-  logo: { src?: string; text?: string; alt: string };
-  size?: "sm" | "md" | "lg";
-}) {
-  const h = size === "sm" ? "h-9" : size === "lg" ? "h-16" : "h-12";
-  const imgH = size === "sm" ? "max-h-5" : size === "lg" ? "max-h-9" : "max-h-7";
+export function ExamLogo({ logo, big = false }: { logo: { src?: string; text?: string; alt: string }; big?: boolean }) {
   return (
-    <span
-      className={`inline-flex ${h} items-center justify-center rounded-2xl border-2 border-ink bg-white px-3.5`}
-    >
+    <span className={"inline-flex items-center rounded-xl bg-white " + (big ? "h-14 px-4" : "h-8")}>
       {logo.src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={logo.src} alt={logo.alt} className={`${imgH} w-auto max-w-[9rem] object-contain`} />
+        <img src={logo.src} alt={logo.alt} className={"w-auto object-contain object-left " + (big ? "h-8 max-w-[13rem]" : "h-6 max-w-[9.5rem]")} />
       ) : (
-        <span className="font-display tracking-tight text-ink" style={{ fontSize: size === "lg" ? 26 : size === "sm" ? 15 : 20 }}>
-          {logo.text}
-        </span>
+        <span className={"display " + (big ? "text-2xl" : "text-lg")}>{logo.text}</span>
       )}
     </span>
   );

@@ -1,103 +1,60 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Contacts } from "@/components/Contacts";
+import { Footer } from "@/components/Footer";
 import { GiftBook } from "@/components/GiftBook";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
-import { GIFT, REFERRAL } from "@/content/guide";
+import { Header } from "@/components/Header";
+import { Icon } from "@/components/Icon";
+import { BOOK_PDF, GIFT, REFERRAL } from "@/content/guide";
 import { isLocale } from "@/lib/i18n";
 import { waLink } from "@/lib/wa";
 
-export const metadata: Metadata = {
-  title: { absolute: "Подарок от ExamAssist — книга Speak Clear" },
-};
+export const metadata: Metadata = { title: { absolute: "Подарок: книга Speak Clear, ExamAssist" } };
 
-interface Props {
-  params: Promise<{ locale: string }>;
-}
+const CLEAR = [
+  ["C", "Chunk", "Говорите мыслями по 3–6 слов, пауза между ними"],
+  ["L", "Lean", "Одно слово в каждой мысли звучит дольше и выше"],
+  ["E", "End", "Договаривайте последний звук каждого слова"],
+  ["A", "Aim", "Тренируйте только те звуки, которые путаете"],
+  ["R", "Replay", "Запишите, послушайте, исправьте одно, повторите"],
+];
 
-export default async function GiftPage({ params }: Props) {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-
+export default async function Gift({ params }: { params: Promise<{ locale: string }> }) {
+  if (!isLocale((await params).locale)) notFound();
   return (
     <>
-      <SiteHeader />
-
-      {/* GIFT */}
-      <section className="relative overflow-hidden border-b-2 border-ink">
-        <div className="container-x grid gap-8 py-[clamp(2.5rem,6vw,5rem)] lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
-            <Link href="/" className="flex w-fit text-sm font-semibold text-accent hover:underline">
-              ← На главную
-            </Link>
-            <p className="chip chip-sun mt-6 !py-1.5 !text-sm">🎁 Подарок от нас</p>
-            <h1 className="mt-5 text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.05]">
-              {GIFT.title} <span className="marker">{GIFT.titleLine2}</span>
-            </h1>
-            <p className="label mt-3 text-ink-soft">{GIFT.subtitleEn}</p>
-            <p className="mt-5 max-w-lg text-ink-soft">{GIFT.descriptionRu}</p>
-
-            <p className="label mt-8 text-accent">Что внутри</p>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-              {GIFT.inside.map((x) => (
-                <li key={x} className="flex items-start gap-2 text-sm">
-                  <span className="mt-0.5 text-accent" aria-hidden="true">✓</span>
-                  {x}
-                </li>
-              ))}
-            </ul>
-
-            <a
-              href={waLink(GIFT.whatsappMessage)}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-green mt-8"
-            >
-              Получить книгу в WhatsApp →
-            </a>
+      <Header />
+      <section className="overflow-hidden bg-sun">
+        <div className="wrap grid items-center gap-8 pb-14 pt-4 md:grid-cols-[1.1fr_1fr]">
+          <div>
+            <Link href="/" className="flex min-h-11 w-fit items-center gap-2 font-semibold hover:underline"><Icon name="back" /> На главную</Link>
+            <p className="mt-6 font-bold">Подарок от нас</p>
+            <h1 className="mt-2 text-[clamp(2.1rem,5vw,3.6rem)]">{GIFT.title} {GIFT.titleLine2}</h1>
+            <p className="mt-4 max-w-lg text-lg leading-relaxed">Авторская книга на простом английском о том, как быстро сделать речь понятной. Подходит для Speaking на TOEFL и Duolingo.</p>
+            <a href={BOOK_PDF} download className="btn btn-forest mt-7"><Icon name="down" /> Скачать книгу, PDF</a>
+            <ul className="mt-8 grid gap-2.5">{GIFT.inside.map((x) => (<li key={x} className="flex gap-3 leading-snug"><Icon name="check" className="mt-0.5" />{x}</li>))}</ul>
           </div>
-
-          <div className="flex justify-center lg:col-span-6">
-            <GiftBook />
-          </div>
+          <div className="flex justify-center"><GiftBook /></div>
         </div>
       </section>
-
-      {/* REFERRAL */}
-      <section className="section-y border-b-2 border-ink bg-ink text-paper">
-        <div className="container-x">
-          <p className="label text-sun">Партнёрская программа</p>
-          <h2 className="mt-3 max-w-3xl text-[clamp(1.85rem,3.8vw,3.25rem)] text-paper">
-            Хотите ещё больше? Получайте{" "}
-            <span className="whitespace-nowrap rounded-xl bg-sun px-2 text-ink">{REFERRAL.amount}</span> за каждого приведённого клиента
-          </h2>
-          <p className="mt-4 max-w-xl text-paper/70">Предлагаем вам сотрудничество — рекомендуйте ExamAssist и зарабатывайте.</p>
-
-          <ol className="mt-10 grid gap-4 md:grid-cols-3">
-            {REFERRAL.steps.map((s, i) => (
-              <li key={s} className="rounded-3xl border-2 border-paper/20 p-6">
-                <span className="font-display text-3xl text-sun">{String(i + 1).padStart(2, "0")}</span>
-                <p className="mt-3">{s}</p>
-              </li>
-            ))}
+      <section className="py-16 sm:py-24">
+        <div className="wrap">
+          <h2 className="text-[clamp(1.5rem,2.8vw,2.2rem)]">Метод CLEAR</h2>
+          <ol className="mt-8 border-t border-line">
+            {CLEAR.map(([l, t, d]) => (<li key={l} className="grid grid-cols-[3.5rem_1fr] items-baseline gap-x-4 border-b border-line py-5 md:grid-cols-[5rem_12rem_1fr]"><span className="display text-4xl text-accent">{l}</span><b className="text-xl">{t}</b><span className="col-start-2 text-lg text-ink-soft md:col-start-3">{d}</span></li>))}
           </ol>
-
-          <a
-            href={waLink(REFERRAL.whatsappMessage)}
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-sun mt-10"
-          >
-            Стать партнёром →
-          </a>
         </div>
       </section>
-
-      <Contacts heading="Контакты" text="Пишите в любой удобный мессенджер. Подробная информация о нас — на основном сайте." />
-
-      <SiteFooter />
+      <section className="bg-paper-deep py-16 sm:py-20">
+        <div className="wrap flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+          <div>
+            <h2 className="text-[clamp(1.5rem,2.8vw,2.2rem)]">Хотите ещё больше?</h2>
+            <p className="mt-3 max-w-xl text-lg leading-relaxed">Предлагаем сотрудничество: <b>{REFERRAL.amount}</b> за каждого клиента, которого вы приведёте.</p>
+          </div>
+          <a href={waLink(REFERRAL.whatsappMessage)} target="_blank" rel="noreferrer" className="btn btn-forest shrink-0">Стать партнёром</a>
+        </div>
+      </section>
+      <Footer title="Мы на связи" />
     </>
   );
 }

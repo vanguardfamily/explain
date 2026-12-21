@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NotFound() {
   const t = getDict(await currentLocale());
   return (
-    <section className="container-x flex min-h-[100svh] items-center">
+    <section className="wrap flex min-h-[100svh] items-center">
       <h1 className="text-[clamp(2.35rem,4.5vw,4rem)]">{t.notFound}</h1>
     </section>
   );

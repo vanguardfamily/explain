@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { JetBrains_Mono, Manrope, Unbounded } from "next/font/google";
 import "../globals.css";
-import "../home.css";
-import "../interior.css";
 import { getDict } from "@/i18n/translations";
 import { LOCALES, DEFAULT_LOCALE, isLocale } from "@/lib/i18n";
 import { SITE } from "@/lib/site";

@@ -1,582 +1,1015 @@
 /*
- * Весь контент гида ExamAssist для клиентов после брони.
- * Тексты меняйте здесь — страница соберётся сама.
+ * Весь контент гида ExamAssist. Отсюда собираются и сайт, и PDF-презентации.
+ * Цены и правила проверены в декабре 2026. После правок пересоберите PDF:
+ * node scripts/pdf/build.mjs (см. комментарий в файле).
  */
 
-/* Контакты: заполните instagram / telegram — кнопки появятся сами. */
+export const PRICES_CHECKED = "декабрь 2026";
+
+/* Заполните instagram / telegram, и кнопки появятся сами. */
 export const CONTACTS = {
-  instagram: "", // например "https://instagram.com/examassist"
-  telegram: "", // например "https://t.me/examassist"
+  instagram: "",
+  telegram: "",
   website: "https://examassist.org",
   websiteLabel: "examassist.org",
-};
-
-/* Страницы экзаменов: клиент выбирает одну из 4 кнопок на главной. */
-export interface ExamPage {
-  slug: string;
-  logos: { src?: string; text?: string; alt: string }[];
-  title: string;
-  subtitle: string;
-  exams: string[];
-  speaking?: "det" | "toefl";
-}
-
-export const PAGES: ExamPage[] = [
-  {
-    slug: "toefl",
-    logos: [{ src: "/logos/toefl.svg", alt: "TOEFL" }],
-    title: "TOEFL",
-    subtitle: "iBT · формат 2026",
-    exams: ["toefl"],
-    speaking: "toefl",
-  },
-  {
-    slug: "duolingo",
-    logos: [{ src: "/logos/duolingo-english-test.svg", alt: "Duolingo English Test" }],
-    title: "Duolingo",
-    subtitle: "English Test",
-    exams: ["det"],
-    speaking: "det",
-  },
-  {
-    slug: "csca",
-    logos: [{ src: "/logos/csca.png", alt: "CSCA" }],
-    title: "CSCA",
-    subtitle: "Поступление в Китай",
-    exams: ["csca"],
-  },
-  {
-    slug: "gmat-gre",
-    logos: [
-      { text: "GMAT", alt: "GMAT" },
-      { text: "GRE", alt: "GRE" },
-    ],
-    title: "GMAT / GRE",
-    subtitle: "MBA и магистратура",
-    exams: ["gmat", "gre"],
-  },
-];
-
-export const GIFT = {
-  title: "Speak Clear",
-  titleLine2: "in 21 Days",
-  subtitleEn: "The Fast-Track Pronunciation Method",
-  descriptionRu:
-    "Авторская книга ExamAssist: как заметно улучшить английское произношение за короткий срок. Пошаговая система с упражнениями — от отдельных звуков до уверенной, естественной речи.",
-  inside: [
-    "Звуки, которые выдают акцент: TH, L/R, W/V",
-    "Ударение в словах и фразах",
-    "Интонация вопроса и утверждения",
-    "Слитная речь (linked speech)",
-    "Shadowing: план на 21 день",
-    "Упражнения для Speaking на TOEFL и Duolingo",
-  ],
-  whatsappMessage: "Здравствуйте! Хочу получить подарок — книгу «Speak Clear in 21 Days».",
-};
-
-export const REFERRAL = {
-  amount: "10 000 ₸",
-  steps: [
-    "Расскажите о ExamAssist друзьям и знакомым",
-    "Человек приходит к нам по вашей рекомендации",
-    "Вы получаете 10 000 ₸ за каждого клиента",
-  ],
-  whatsappMessage: "Здравствуйте! Хочу стать партнёром ExamAssist и получать 10 000 ₸ за клиентов.",
 };
 
 export const STATS = [
   { value: "800+", label: "успешных кейсов" },
   { value: "100%", label: "результативность" },
   { value: "5 лет", label: "на рынке" },
-  { value: "8.5", label: "IELTS у наших специалистов" },
+  { value: "8.5", label: "IELTS у специалистов" },
 ];
 
-export interface Video {
-  title: string;
-  note: string;
-  url: string;
-}
+export const TYPING_URL = "https://blindtyping.com";
+export const BOOK_PDF = "/pdf/Speak-Clear-in-21-Days.pdf";
 
+/* ---------- Типы ---------- */
+
+export interface PriceOption {
+  id: string;
+  label: string;
+  note: string;
+  add: number;
+}
+export interface Pricing {
+  currency: "$" | "¥";
+  /* Варианты базовой цены: страна, формат или число предметов. */
+  baseLabel: string;
+  bases: { id: string; label: string; price: number }[];
+  options: PriceOption[];
+  fees: { label: string; value: string }[];
+  tip: string;
+}
+export interface AppStep {
+  name: string;
+  device: "computer" | "phone" | "account";
+  when: string;
+  what: string;
+  steps: string[];
+  url: string;
+  urlLabel: string;
+}
+export interface Video {
+  id: string;
+  title: string;
+  source: string;
+}
+export interface Task {
+  group: string;
+  title: string;
+  meta?: string;
+  text: string;
+  how: string;
+}
+export interface CheckGroup {
+  when: string;
+  items: string[];
+}
+export interface RegStep {
+  title: string;
+  text: string;
+  press?: string;
+}
 export interface Exam {
   id: string;
-  name: string;
   short: string;
-  badge: string;
-  stats: { value: string; label: string }[];
-  sections: string[];
-  note: string;
-  officialUrl: string;
-  officialLabel: string;
+  name: string;
+  lead: string;
+  facts: { label: string; value: string }[];
+  site: string;
+  siteLabel: string;
+  pdf: string;
+  pricing: Pricing;
+  apps: AppStep[];
   videos: Video[];
-  checklist: { title: string; text: string }[];
+  links: { title: string; note: string; url: string }[];
+  tasksTitle: string;
+  tasks: Task[];
+  checklist: CheckGroup[];
+  allowed: string[];
+  banned: string[];
+  registration: {
+    prepare: string[];
+    steps: RegStep[];
+    mistakes: string[];
+  };
+  after: string[];
 }
 
-const COMMON_CHECK = {
-  passport: {
-    title: "Паспорт или удостоверение личности",
-    text: "обязательно — без документа экзамен не начнётся. Данные должны совпадать с регистрацией.",
+export interface ExamPage {
+  slug: string;
+  title: string;
+  subtitle: string;
+  from: string;
+  logos: { src?: string; text?: string; alt: string }[];
+  exams: string[];
+}
+
+export const PAGES: ExamPage[] = [
+  {
+    slug: "toefl",
+    title: "TOEFL",
+    subtitle: "Из дома или в центре, около 2 часов",
+    from: "$180",
+    logos: [{ src: "/logos/toefl.svg", alt: "TOEFL" }],
+    exams: ["toefl"],
   },
-  internet: {
-    title: "Стабильный интернет",
-    text: "желательно проводное подключение или сильный Wi‑Fi.",
+  {
+    slug: "duolingo",
+    title: "Duolingo",
+    subtitle: "Только из дома, около 1 часа",
+    from: "$70",
+    logos: [{ src: "/logos/duolingo-english-test.svg", alt: "Duolingo English Test" }],
+    exams: ["det"],
   },
-  hardware: {
-    title: "Компьютер, камера, микрофон",
-    text: "проверьте заранее, что всё работает.",
+  {
+    slug: "csca",
+    title: "CSCA",
+    subtitle: "Бакалавриат в Китае, 60–90 минут на предмет",
+    from: "450 ¥",
+    logos: [{ src: "/logos/csca.png", alt: "CSCA" }],
+    exams: ["csca"],
   },
-  desk: {
-    title: "Чистый стол",
-    text: "уберите всё лишнее — только ноутбук и подставка для телефона.",
+  {
+    slug: "gmat-gre",
+    title: "GMAT / GRE",
+    subtitle: "MBA, магистратура и PhD",
+    from: "$249",
+    logos: [
+      { text: "GMAT", alt: "GMAT" },
+      { text: "GRE", alt: "GRE" },
+    ],
+    exams: ["gmat", "gre"],
   },
-  phone: {
-    title: "Телефон заряжен минимум на 80%",
-    text: "он используется как вторая камера.",
+];
+
+/* ---------- Как мы помогаем ---------- */
+
+export const SUPPORT = [
+  {
+    title: "До экзамена приезжаем к вам",
+    items: [
+      "Подключаем технику, ставим основную и вторую камеру",
+      "Проверяем интернет, приложения и комнату",
+      "Проводим инструктаж: формат, правила, что скажет проктор",
+      "Делаем пробный прогон в формате экзамена",
+    ],
   },
-  clothes: {
-    title: "Тёмная одежда с закрытой шеей",
-    text: "стандартное требование прокторинга.",
+  {
+    title: "Во время экзамена вы одни",
+    items: [
+      "Специалист уходит до того, как проктор начнёт проверку",
+      "Тест вы сдаёте самостоятельно, этого требуют правила",
+      "При сбое пишите проктору или в поддержку экзамена",
+    ],
   },
-};
+  {
+    title: "После экзамена остаёмся на связи",
+    items: [
+      "Помогаем скачать результат и отправить баллы в вуз",
+      "Если был сбой, помогаем составить обращение в поддержку",
+      "Подсказываем, когда и как пересдать",
+    ],
+  },
+];
+
+/* ---------- Экзамены ---------- */
 
 export const EXAMS: Exam[] = [
   {
-    id: "det",
-    name: "Duolingo English Test",
-    short: "Duolingo",
-    badge: "10–160 баллов",
-    stats: [
-      { value: "$70", label: "стоимость" },
-      { value: "~1 час", label: "длительность" },
-      { value: "48 ч", label: "результаты" },
-      { value: "2 года", label: "срок действия" },
-    ],
-    sections: ["Vocabulary", "Reading", "Listening", "Writing", "Speaking"],
-    note: "DET — современная альтернатива IELTS. Сдаётся полностью онлайн из дома, задания подстраиваются под ваш уровень по ходу теста. Принимается университетами США, Канады, Великобритании и других стран.",
-    officialUrl: "https://englishtest.duolingo.com",
-    officialLabel: "englishtest.duolingo.com",
-    videos: [
-      { title: "Содержимое экзамена DET", note: "Что вас ждёт на экзамене", url: "https://youtu.be/VttOg1fbsa8" },
-      { title: "Установка телефона (прокторинг)", note: "Как правильно разместить камеру", url: "https://youtu.be/iUoD3HtkZco" },
-      { title: "Сканирование комнаты", note: "Как показать комнату оператору", url: "https://youtu.be/drzzC6fzO9c" },
-      { title: "Сканирование ушей", note: "Важный момент прокторинга", url: "https://youtu.be/DnDQVrzWhxg" },
-    ],
-    checklist: [
-      COMMON_CHECK.passport,
-      { title: "Приложение Duolingo English Test", text: "скачайте на компьютер заранее." },
-      COMMON_CHECK.phone,
-      COMMON_CHECK.clothes,
-      COMMON_CHECK.internet,
-      COMMON_CHECK.desk,
-      COMMON_CHECK.hardware,
-    ],
-  },
-  {
     id: "toefl",
-    name: "TOEFL iBT",
     short: "TOEFL",
-    badge: "Шкала 1–6 (+ 0–120)",
-    stats: [
-      { value: "1–6", label: "новая шкала с 2026" },
-      { value: "до ~2 ч", label: "длительность" },
-      { value: "~3 дня", label: "результаты" },
-      { value: "2 года", label: "срок действия" },
+    name: "TOEFL iBT",
+    lead: "Английский для университетов. С января 2026 года тест адаптивный и короче, баллы идут по шкале 1–6, рядом показывают привычные 0–120.",
+    facts: [
+      { label: "Длительность", value: "≈ 2 часа" },
+      { label: "Результат", value: "≈ 3 дня" },
+      { label: "Шкала", value: "1–6" },
+      { label: "Действует", value: "2 года" },
     ],
-    sections: ["Reading", "Listening", "Writing", "Speaking"],
-    note: "С 21 января 2026 года TOEFL iBT идёт в обновлённом формате: тест стал адаптивным и короче, появились новые задания, а баллы выставляются по шкале 1–6 (CEFR). Два года в отчёте также показывают привычные 0–120.",
-    officialUrl: "https://www.ets.org/toefl",
-    officialLabel: "ets.org/toefl",
+    site: "https://www.ets.org/toefl",
+    siteLabel: "ets.org/toefl",
+    pdf: "/pdf/ExamAssist-TOEFL.pdf",
+    pricing: {
+      currency: "$",
+      baseLabel: "Страна сдачи",
+      bases: [
+        { id: "kz", label: "Казахстан", price: 180 },
+        { id: "uz", label: "Узбекистан", price: 200 },
+        { id: "kg", label: "Кыргызстан", price: 200 },
+      ],
+      options: [
+        {
+          id: "late",
+          label: "Экзамен в ближайшие 7 дней",
+          note: "Срочная регистрация. Если до экзамена больше 7 полных дней, доплаты нет.",
+          add: 49,
+        },
+        {
+          id: "resched",
+          label: "Перенести дату",
+          note: "Не позже чем за 4 полных дня до экзамена.",
+          add: 69,
+        },
+      ],
+      fees: [
+        { label: "Отчёт в ещё один вуз", value: "$29" },
+        { label: "Пересмотр Speaking или Writing", value: "$80" },
+        { label: "Ускоренный результат (Express Scoring), если ETS предложит его при записи", value: "$129" },
+      ],
+      tip: "Запишитесь хотя бы за 8 дней, и $49 останутся у вас.",
+    },
+    apps: [
+      {
+        name: "Entrust IDVaaS",
+        device: "phone",
+        when: "Сразу после регистрации, минимум за 2 дня",
+        what: "Подтверждает вашу личность до экзамена. Нужно для сдачи из дома.",
+        steps: [
+          "Скачайте Entrust IDVaaS в App Store или Google Play",
+          "Отсканируйте QR-код из письма ETS",
+          "Сфотографируйте паспорт без обложки и сделайте селфи",
+          "Приложите телефон к паспорту, чтобы считать чип",
+        ],
+        url: "https://www.ets.org/toefl/test-takers/ibt/transcript/id-verification.html",
+        urlLabel: "Инструкция ETS",
+      },
+      {
+        name: "TOEFL Test App",
+        device: "computer",
+        when: "За 2–3 дня до экзамена",
+        what: "В этом приложении идёт сам тест. Обычный браузер не подойдёт.",
+        steps: [
+          "Войдите в My TOEFL Home на сайте ETS",
+          "Установите приложение и пройдите проверку оборудования",
+          "Закройте Zoom, TeamViewer, AnyDesk и Grammarly",
+        ],
+        url: "https://www.ets.org/toefl/test-takers/ibt/about/testing-options/at-home.html",
+        urlLabel: "Требования ETS",
+      },
+      {
+        name: "Телефон как вторая камера",
+        device: "phone",
+        when: "Репетиция за день",
+        what: "iOS 12 или Android 8 и новее, полный заряд и зарядка рядом.",
+        steps: [
+          "Поставьте телефон сбоку, на расстоянии вытянутой руки",
+          "В кадре должны быть экран, клавиатура, обе руки и ваш профиль",
+          "На экзамене QR-код для подключения появится на экране",
+        ],
+        url: "https://www.youtube.com/watch?v=vXJao7t2px0",
+        urlLabel: "Видео о второй камере",
+      },
+    ],
     videos: [
-      { title: "Правила и рекомендации TOEFL", note: "Общий обзор перед экзаменом", url: "https://youtu.be/xPvzUh3vu2k" },
-      { title: "Установка приложения TOEFL", note: "Технические шаги перед экзаменом", url: "https://www.youtube.com/watch?v=2LA5j2AI8PE" },
-      { title: "Проверка личности", note: "Верификация перед стартом", url: "https://www.youtube.com/watch?v=c4CLkfr9J-k" },
-      { title: "Настройка второй камеры", note: "Как правильно установить телефон", url: "https://www.youtube.com/watch?v=vXJao7t2px0" },
-      { title: "Ошибки, которые нельзя повторять", note: "Обязательно изучите до экзамена", url: "https://www.youtube.com/watch?v=oy2fh-Rhm0E" },
+      { id: "xPvzUh3vu2k", title: "Правила и рекомендации TOEFL", source: "YouTube" },
+      { id: "2LA5j2AI8PE", title: "Установка приложения TOEFL", source: "YouTube" },
+      { id: "c4CLkfr9J-k", title: "Проверка личности", source: "YouTube" },
+      { id: "vXJao7t2px0", title: "Настройка второй камеры", source: "YouTube" },
+      { id: "oy2fh-Rhm0E", title: "Ошибки, которые нельзя повторять", source: "YouTube" },
+    ],
+    links: [
+      {
+        title: "Официальная подготовка ETS",
+        note: "Примеры заданий и тренировочные тесты",
+        url: "https://www.ets.org/toefl/test-takers/ibt/prepare.html",
+      },
+    ],
+    tasksTitle: "Speaking и Writing",
+    tasks: [
+      {
+        group: "Speaking",
+        title: "Listen and Repeat",
+        text: "Слышите фразу и повторяете её точно.",
+        how: "Повторяйте смысловыми кусками, а не по словам. Держите ту же мелодию.",
+      },
+      {
+        group: "Speaking",
+        title: "Take an Interview",
+        text: "Отвечаете на вопросы интервьюера без подготовки.",
+        how: "Ответ, причина, пример из жизни. Одна мысль на один ответ.",
+      },
+      {
+        group: "Writing",
+        title: "Build a Sentence",
+        text: "Собираете предложение из готовых слов.",
+        how: "Сначала найдите подлежащее и сказуемое, остальное встанет само.",
+      },
+      {
+        group: "Writing",
+        title: "Write an Email",
+        text: "Пишете письмо по заданной ситуации.",
+        how: "Цель в первой строке, затем каждый пункт задания, затем вежливый финал.",
+      },
+      {
+        group: "Writing",
+        title: "Academic Discussion",
+        text: "Добавляете своё мнение в учебную дискуссию.",
+        how: "Займите позицию и приведите довод, которого у других ещё нет.",
+      },
     ],
     checklist: [
-      COMMON_CHECK.passport,
-      { title: "Регистрация через ETS", text: "должна быть подтверждена в личном кабинете." },
-      { title: "Верификация через телефон", text: "пройдите за 24 часа до экзамена." },
-      COMMON_CHECK.clothes,
-      COMMON_CHECK.phone,
-      COMMON_CHECK.hardware,
-      COMMON_CHECK.internet,
-      COMMON_CHECK.desk,
+      {
+        when: "За неделю",
+        items: [
+          "Имя в аккаунте ETS совпадает с паспортом буква в букву",
+          "Личность подтверждена в Entrust IDVaaS",
+          "Проверка оборудования пройдена",
+        ],
+      },
+      {
+        when: "За день",
+        items: [
+          "Репетиция со второй камерой сделана",
+          "Готова белая доска с маркером или лист в прозрачном файле",
+          "Окна занавешены, на столе пусто",
+        ],
+      },
+      {
+        when: "Перед стартом",
+        items: [
+          "Паспорт на столе",
+          "Ноутбук и телефон подключены к зарядке",
+          "Лишние программы закрыты, дверь закрыта",
+        ],
+      },
+    ],
+    allowed: [
+      "Белая доска или один лист в прозрачном файле, стираемый маркер",
+      "Телефон, если он работает второй камерой",
+      "Обручальное кольцо и религиозный головной убор, если уши видны",
+    ],
+    banned: [
+      "Наушники и гарнитура",
+      "Часы, украшения, маска на лице",
+      "Другие люди в комнате",
+      "Разговоры с собой, взгляд мимо экрана, выход из кадра",
+      "Перерывы",
+    ],
+    registration: {
+      prepare: ["Действующий паспорт", "Банковская карта", "Почта, которую вы проверяете"],
+      steps: [
+        {
+          title: "Создайте аккаунт ETS",
+          text: "Имя, фамилия и дата рождения латиницей, точно как в паспорте. Позже исправить их сложно.",
+          press: "Create account",
+        },
+        {
+          title: "Начните запись на тест",
+          text: "В личном кабинете выберите TOEFL iBT.",
+          press: "Register for a test",
+        },
+        {
+          title: "Выберите формат",
+          text: "Home Edition сдают из дома, Test Center в тестовом центре. Содержание одинаковое.",
+          press: "Home Edition",
+        },
+        {
+          title: "Выберите дату и время",
+          text: "Дальше 7 полных дней от сегодня доплаты нет. Ближе добавится $49. Время показано по вашему часовому поясу, проверьте его.",
+        },
+        {
+          title: "Укажите вузы",
+          text: "До четырёх отчётов входят в цену, если выбрать вузы до 22:00 накануне экзамена.",
+        },
+        {
+          title: "Оплатите и найдите письмо",
+          text: "Придёт подтверждение и письмо с QR-кодом для Entrust IDVaaS. Пройдите проверку личности в тот же день.",
+        },
+      ],
+      mistakes: [
+        "Имя не совпало с паспортом",
+        "Проверку в Entrust оставили на день экзамена",
+        "Записались за 3–5 дней и доплатили $49",
+      ],
+    },
+    after: [
+      "Баллы появятся в аккаунте ETS примерно через 3 дня",
+      "PDF-отчёт придёт ещё через 1–2 дня",
+      "Результат действует 2 года",
     ],
   },
   {
-    id: "gmat",
-    name: "GMAT",
-    short: "GMAT",
-    badge: "205–805 баллов",
-    stats: [
-      { value: "$275 / $300", label: "центр / онлайн" },
-      { value: "2 ч 15 мин", label: "длительность" },
-      { value: "сразу", label: "неофициальный балл" },
-      { value: "5 лет", label: "срок действия" },
+    id: "det",
+    short: "Duolingo",
+    name: "Duolingo English Test",
+    lead: "Самый быстрый экзамен по английскому: сдаёте из дома в любой день, задания подстраиваются под ваш уровень.",
+    facts: [
+      { label: "Длительность", value: "≈ 1 час" },
+      { label: "Результат", value: "до 48 часов" },
+      { label: "Шкала", value: "10–160" },
+      { label: "Действует", value: "2 года" },
     ],
-    sections: ["Quantitative Reasoning", "Verbal Reasoning", "Data Insights"],
-    note: "GMAT (бывшая Focus Edition) — экзамен для поступления на MBA и бизнес-магистратуры. Три секции по 45 минут, все три влияют на итоговый балл. Эссе (AWA) и геометрии больше нет. Можно сдавать онлайн или в тестовом центре.",
-    officialUrl: "https://www.mba.com",
-    officialLabel: "mba.com",
-    videos: [],
+    site: "https://englishtest.duolingo.com",
+    siteLabel: "englishtest.duolingo.com",
+    pdf: "/pdf/ExamAssist-Duolingo.pdf",
+    pricing: {
+      currency: "$",
+      baseLabel: "Сколько попыток",
+      bases: [
+        { id: "one", label: "Один тест", price: 70 },
+        { id: "two", label: "Пакет из двух", price: 118 },
+      ],
+      options: [
+        {
+          id: "fast",
+          label: "Результат за 12 часов",
+          note: "Обычный результат приходит в течение 48 часов без доплаты. Выбирается при покупке теста.",
+          add: 39,
+        },
+      ],
+      fees: [{ label: "Отправка баллов в любые вузы", value: "бесплатно" }],
+      tip: "Дедлайн через неделю и больше? Ускорение не нужно.",
+    },
+    apps: [
+      {
+        name: "Duolingo English Test для компьютера",
+        device: "computer",
+        when: "За 2–3 дня до экзамена",
+        what: "Тест идёт только в этом приложении, в браузере его не открыть. Windows 10 и новее или macOS 10.15 и новее.",
+        steps: [
+          "Скачайте приложение с официального сайта",
+          "Войдите в тот же аккаунт, где купили тест",
+          "Запустите проверку камеры, микрофона и интернета",
+        ],
+        url: "https://englishtest.duolingo.com/download",
+        urlLabel: "Скачать приложение",
+      },
+      {
+        name: "Мобильное приложение DET",
+        device: "phone",
+        when: "Когда тест покажет QR-код",
+        what: "Превращает телефон во вторую камеру. Это не обычный Duolingo с уроками, а отдельное приложение.",
+        steps: [
+          "Отсканируйте QR-код с экрана камерой телефона",
+          "Обведите телефоном комнату: стол, стены, всё вокруг",
+          "Поднесите телефон к каждому уху, чтобы показать, что наушников нет",
+          "Поставьте телефон сбоку: видны экран и клавиатура",
+        ],
+        url: "https://blog.englishtest.duolingo.com/duolingo-english-test-setup-secondary-camera-room-scan/",
+        urlLabel: "Инструкция Duolingo",
+      },
+    ],
+    videos: [
+      { id: "VttOg1fbsa8", title: "Из чего состоит экзамен", source: "YouTube" },
+      { id: "iUoD3HtkZco", title: "Как поставить телефон", source: "YouTube" },
+      { id: "drzzC6fzO9c", title: "Сканирование комнаты", source: "YouTube" },
+      { id: "DnDQVrzWhxg", title: "Сканирование ушей", source: "YouTube" },
+    ],
+    links: [
+      {
+        title: "Бесплатный пробный тест",
+        note: "На официальном сайте, в вашем аккаунте",
+        url: "https://englishtest.duolingo.com",
+      },
+    ],
+    tasksTitle: "Speaking и Writing",
+    tasks: [
+      {
+        group: "Speaking",
+        title: "Speak About the Photo",
+        meta: "20 сек подготовка, 90 сек ответ",
+        text: "Описываете фотографию.",
+        how: "Общая картина, детали, ваше предположение. Говорите до конца времени.",
+      },
+      {
+        group: "Speaking",
+        title: "Read, Then Speak",
+        meta: "20 сек подготовка, 90 сек ответ",
+        text: "Читаете тему с подвопросами и отвечаете.",
+        how: "Идите по подвопросам по порядку, это готовый план.",
+      },
+      {
+        group: "Speaking",
+        title: "Interactive Speaking",
+        meta: "6–8 вопросов по 35 сек",
+        text: "Разговор: вопрос звучит один за другим.",
+        how: "Начинайте сразу. Ответ, причина, пример.",
+      },
+      {
+        group: "Writing",
+        title: "Write About the Photo",
+        meta: "3 фото по 1 мин",
+        text: "Описываете фото письменно.",
+        how: "Два-три точных предложения лучше пяти с ошибками.",
+      },
+      {
+        group: "Writing",
+        title: "Interactive Writing",
+        meta: "5 мин и 3 мин",
+        text: "Пишете ответ, затем продолжаете его по новому вопросу.",
+        how: "Во второй части добавьте новую мысль, не повторяйте первую.",
+      },
+      {
+        group: "Для вуза",
+        title: "Writing и Speaking Sample",
+        meta: "5 мин и 3 мин",
+        text: "Эссе и видеоответ, которые вуз увидит вместе с баллом.",
+        how: "Смотрите в камеру и держите одну ясную линию.",
+      },
+    ],
     checklist: [
-      COMMON_CHECK.passport,
-      { title: "Регистрация на mba.com", text: "проверьте дату, время и формат — онлайн или центр." },
-      { title: "Онлайн-формат: доска для заметок", text: "заранее узнайте на mba.com, какие доски и маркеры разрешены." },
-      COMMON_CHECK.hardware,
-      COMMON_CHECK.internet,
-      COMMON_CHECK.desk,
+      {
+        when: "За неделю",
+        items: [
+          "Аккаунт создан, имя как в паспорте",
+          "Приложение на компьютере установлено",
+          "Бесплатный пробный тест пройден",
+        ],
+      },
+      {
+        when: "За день",
+        items: [
+          "Найдено устойчивое место для телефона сбоку",
+          "Второй монитор отключён",
+          "Тетради, бумага и наушники убраны со стола",
+        ],
+      },
+      {
+        when: "Перед стартом",
+        items: [
+          "Паспорт на столе",
+          "Телефон заряжен или подключён к зарядке",
+          "Уведомления выключены, дверь закрыта",
+        ],
+      },
     ],
-  },
-  {
-    id: "gre",
-    name: "GRE General Test",
-    short: "GRE",
-    badge: "260–340 баллов",
-    stats: [
-      { value: "$249", label: "стоимость" },
-      { value: "~1 ч 58 мин", label: "длительность" },
-      { value: "8–10 дней", label: "официальные результаты" },
-      { value: "5 лет", label: "срок действия" },
+    allowed: [
+      "Документ, компьютер и телефон второй камерой",
+      "Короткая пауза, если вы остаётесь на месте и смотрите в экран",
     ],
-    sections: ["Verbal Reasoning", "Quantitative Reasoning", "Analytical Writing"],
-    note: "GRE нужен для магистратуры и PhD. Verbal и Quant оцениваются от 130 до 170 каждая, Analytical Writing — от 0 до 6. Сдаётся дома с онлайн-прокторингом или в тестовом центре.",
-    officialUrl: "https://www.ets.org/gre",
-    officialLabel: "ets.org/gre",
-    videos: [],
-    checklist: [
-      COMMON_CHECK.passport,
-      { title: "Регистрация через ETS", text: "проверьте дату и формат в личном кабинете." },
-      { title: "GRE at Home: требования к комнате", text: "тихое, хорошо освещённое помещение, сидеть за столом — не на кровати." },
-      COMMON_CHECK.hardware,
-      COMMON_CHECK.internet,
-      COMMON_CHECK.desk,
+    banned: [
+      "Заметки, бумага, ручка",
+      "Наушники и любые аудиоустройства",
+      "Второй монитор",
+      "Другие люди в комнате",
+      "Трогать телефон после установки, смотреть мимо экрана, вставать",
+    ],
+    registration: {
+      prepare: ["Действующий паспорт", "Банковская карта", "Компьютер с камерой и микрофоном", "Смартфон"],
+      steps: [
+        {
+          title: "Откройте официальный сайт",
+          text: "Наберите englishtest.duolingo.com вручную. Посредники и «скидочные» сайты часто оказываются обманом.",
+          press: "Get started",
+        },
+        {
+          title: "Создайте аккаунт",
+          text: "Имя латиницей, точно как в паспорте. Аккаунт обычного Duolingo тоже подходит.",
+        },
+        {
+          title: "Купите тест",
+          text: "$70 за попытку. Здесь же можно добавить результат за 12 часов, это ещё $39.",
+          press: "Buy a test",
+        },
+        {
+          title: "Скачайте приложение на компьютер",
+          text: "После покупки нажмите кнопку старта, и сайт предложит загрузку. Начинать тест сразу не нужно.",
+          press: "Start test",
+        },
+        {
+          title: "Сдайте в удобный день",
+          text: "Дату бронировать не нужно: тест доступен круглосуточно.",
+        },
+        {
+          title: "Отправьте результат в вуз",
+          text: "Баллы появятся в аккаунте. Выберите университет и отправьте, это бесплатно.",
+        },
+      ],
+      mistakes: [
+        "Скачали обычный Duolingo вместо приложения теста",
+        "Не проверили вторую камеру заранее",
+        "Оставили на столе листы и тетради",
+      ],
+    },
+    after: [
+      "Результат придёт в течение 48 часов, с доплатой в течение 12",
+      "Отправка баллов в вузы бесплатная",
+      "Результат действует 2 года",
     ],
   },
   {
     id: "csca",
-    name: "CSCA",
     short: "CSCA",
-    badge: "0–100 за предмет",
-    stats: [
-      { value: "450 / 700 ¥", label: "1 предмет / 2 и более" },
-      { value: "60–90 мин", label: "на предмет" },
-      { value: "до 10 дней", label: "результаты" },
-      { value: "тест", label: "только выбор ответа" },
+    name: "CSCA",
+    lead: "Вступительный экзамен для иностранцев на бакалавриат в Китае, включая государственную стипендию. Набор предметов определяет ваш вуз.",
+    facts: [
+      { label: "На предмет", value: "60–90 минут" },
+      { label: "Результат", value: "до 10 раб. дней" },
+      { label: "Шкала", value: "0–100" },
+      { label: "Предметы", value: "от 1 до 4" },
     ],
-    sections: [
-      "Профессиональный китайский (гуманитарный / STEM)",
-      "Математика",
-      "Физика",
-      "Химия",
+    site: "https://www.csca.cn",
+    siteLabel: "csca.cn",
+    pdf: "/pdf/ExamAssist-CSCA.pdf",
+    pricing: {
+      currency: "¥",
+      baseLabel: "Сколько предметов",
+      bases: [
+        { id: "one", label: "Один предмет", price: 450 },
+        { id: "two", label: "Два и больше", price: 700 },
+      ],
+      options: [],
+      fees: [
+        { label: "Третий и четвёртый предмет", value: "входят в 700 ¥" },
+        { label: "Срочная регистрация", value: "не предусмотрена" },
+      ],
+      tip: "Срочной записи нет: окно регистрации длится около недели. Пропустили, ждёте следующую сессию.",
+    },
+    apps: [
+      {
+        name: "Компьютер на Windows",
+        device: "computer",
+        when: "Проверить до оплаты",
+        what: "Домашний CSCA работает только на Windows 10 или 11. На Mac сдать нельзя.",
+        steps: [
+          "Камера от 720p, рабочие динамики и микрофон",
+          "Один монитор, минимум 4 ГБ памяти",
+          "Не меньше 2 ГБ свободного места, лучше не на диске C",
+        ],
+        url: "https://www.csca.cn",
+        urlLabel: "Требования на csca.cn",
+      },
+      {
+        name: "Экзаменационный клиент CSCA",
+        device: "computer",
+        when: "Как только откроется загрузка в кабинете",
+        what: "Программа, в которой идёт тест и работает наблюдение.",
+        steps: [
+          "Скачайте клиент из личного кабинета csca.cn",
+          "Установите с правами администратора",
+          "Пройдите проверку оборудования и сети",
+        ],
+        url: "https://www.csca.cn",
+        urlLabel: "Личный кабинет",
+      },
+      {
+        name: "Телефон или планшет на штативе",
+        device: "phone",
+        when: "Репетиция за день",
+        what: "Вторая камера снимает вас сбоку и сзади под углом 45°.",
+        steps: [
+          "Поставьте устройство на штатив, подключите к зарядке",
+          "Видны верх тела, обе руки, стол и экран",
+          "Держите запасной интернет на другом телефоне",
+        ],
+        url: "https://www.csca.cn",
+        urlLabel: "Правила на csca.cn",
+      },
     ],
-    note: "CSCA (China Scholastic Competency Assessment) — экзамен для иностранцев, поступающих на бакалавриат в Китай, в том числе на стипендию правительства Китая. Математику, физику и химию можно сдавать на китайском или английском (48 вопросов, 60 минут), профессиональный китайский — 80 вопросов, 90 минут. Калькулятор не разрешён. Какие предметы сдавать, решает ваш университет.",
-    officialUrl: "https://www.csca.cn",
-    officialLabel: "csca.cn",
-    videos: [],
+    videos: [
+      { id: "MKJ_TA9UHhE", title: "Регистрация на CSCA шаг за шагом", source: "YouTube" },
+      { id: "ZrVLNTzz1f0", title: "Регистрация для бакалавриата 2026–27", source: "YouTube" },
+      { id: "d8A4gs_iu18", title: "Математика: разбор варианта на русском", source: "YouTube" },
+      { id: "TqbaBnRyvtI", title: "Математика: программа и темы", source: "YouTube" },
+      { id: "wkrrGQZMcT0", title: "Математика: вопросы января 2026", source: "YouTube" },
+    ],
+    links: [
+      { title: "Официальный сайт CSCA", note: "Календарь сессий, программы предметов, правила", url: "https://www.csca.cn" },
+    ],
+    tasksTitle: "Предметы",
+    tasks: [
+      {
+        group: "Китайский",
+        title: "Professional Chinese",
+        meta: "80 вопросов, 90 минут",
+        text: "Гуманитарная или STEM-версия, зависит от программы.",
+        how: "Учите лексику своего направления, а не общий китайский.",
+      },
+      {
+        group: "Точные науки",
+        title: "Mathematics",
+        meta: "48 вопросов, 60 минут",
+        text: "На китайском или английском.",
+        how: "Калькулятора нет. 75 секунд на вопрос, сложные оставляйте на второй круг.",
+      },
+      {
+        group: "Точные науки",
+        title: "Physics",
+        meta: "48 вопросов, 60 минут",
+        text: "На китайском или английском.",
+        how: "Соберите формулы на одну страницу и повторяйте её каждый день.",
+      },
+      {
+        group: "Точные науки",
+        title: "Chemistry",
+        meta: "48 вопросов, 60 минут",
+        text: "На китайском или английском.",
+        how: "Сначала таблица Менделеева и типы реакций, потом расчёты.",
+      },
+    ],
     checklist: [
-      COMMON_CHECK.passport,
-      { title: "Список предметов от университета", text: "уточните, какие предметы и на каком языке требует ваша программа." },
-      { title: "Регистрация на официальном сайте CSCA", text: "проверьте дату и формат — дома онлайн или в центре." },
-      { title: "Без калькулятора", text: "тренируйте устный счёт и вычисления на бумаге заранее." },
-      COMMON_CHECK.hardware,
-      COMMON_CHECK.internet,
-      COMMON_CHECK.desk,
+      {
+        when: "До регистрации",
+        items: [
+          "Вуз подтвердил список предметов и язык",
+          "Есть компьютер на Windows",
+          "Даты регистрации проверены на csca.cn",
+        ],
+      },
+      {
+        when: "За день",
+        items: [
+          "Клиент установлен, проверка пройдена",
+          "Штатив и вторая камера проверены",
+          "Готов запасной интернет",
+        ],
+      },
+      {
+        when: "Перед стартом",
+        items: [
+          "Оригинал загранпаспорта на столе",
+          "Допуск скачан",
+          "Второй монитор отключён, дверь закрыта",
+        ],
+      },
     ],
-  },
-];
-
-export const RULES = [
-  { title: "Камера", text: "вы всегда в центре кадра." },
-  { title: "Лицо", text: "уши, глаза и рот открыты — не закрывайте их волосами или руками." },
-  { title: "Взгляд", text: "не отводите глаза от экрана ноутбука." },
-  { title: "Движения", text: "не смотрите по сторонам и вниз." },
-  { title: "Тишина", text: "не издавайте звуков и не шепчите до начала speaking-задания." },
-  { title: "Без записей", text: "заметки на бумаге запрещены, если правила экзамена прямо их не разрешают." },
-  { title: "Без аксессуаров", text: "снимите часы, серьги и украшения." },
-  { title: "Камеру не закрывать", text: "ничем и никогда." },
-  { title: "В комнате только вы", text: "во время теста рядом не должно быть других людей." },
-  { title: "Внимание", text: "не отвлекайтесь и не выходите из кадра до окончания теста." },
-];
-
-export const BEFORE = [
-  "Настраиваем технику: компьютер, камеры, микрофон, подставку для телефона.",
-  "Проверяем интернет и рабочее место по требованиям вашего экзамена.",
-  "Проводим пробный прогон всех разделов в формате экзамена.",
-  "Объясняем формат вопросов, стратегию ответов и процедуру прокторинга.",
-];
-
-export const AFTER: Record<string, { label: string; value: string }[]> = {
-  det: [
-    { label: "Результаты", value: "в течение 48 часов" },
-    { label: "Срок действия", value: "2 года" },
-    { label: "Отправка в вузы", value: "бесплатно" },
-  ],
-  toefl: [
-    { label: "Результаты", value: "около 3 дней" },
-    { label: "Шкала", value: "1–6 (+ 0–120)" },
-    { label: "Срок действия", value: "2 года" },
-  ],
-  gmat: [
-    { label: "Неофициальный балл", value: "сразу после теста" },
-    { label: "Срок действия", value: "5 лет" },
-  ],
-  gre: [
-    { label: "Официальные результаты", value: "через 8–10 дней" },
-    { label: "Срок действия", value: "5 лет" },
-  ],
-  csca: [
-    { label: "Результаты", value: "в течение 10 рабочих дней" },
-    { label: "Баллы", value: "0–100 за каждый предмет" },
-  ],
-};
-
-/* ---------- Speaking & Writing ---------- */
-
-export const DET_AI = [
-  { icon: "🎯", title: "Чёткость звуков", text: "Произносите ясно каждое слово." },
-  { icon: "⏱", title: "Средний темп речи", text: "Не слишком быстро и не слишком медленно." },
-  { icon: "🔄", title: "Непрерывность речи", text: "Говорите без длинных пауз — оценка выше." },
-];
-
-export const DET_TASKS = [
-  {
-    title: "Опишите картинку — 30 секунд",
-    text: "Вам показывают фотографию — опишите, что видите. Сначала общее, затем детали.",
-    hintLabel: "Шаблон",
-    hint: "“In this picture I can see… There is / There are… In the background… It looks like…”",
-  },
-  {
-    title: "Повторите предложение — точно",
-    text: "Вы слышите фразу и повторяете её дословно. ИИ сравнивает вашу речь с оригиналом.",
-    hintLabel: "Совет",
-    hint: "Слушайте ритм и интонацию, а не только слова. Повторяйте с той же мелодикой.",
-  },
-  {
-    title: "Ответьте на вопрос — 20 секунд",
-    text: "Личный вопрос о вашей жизни, предпочтениях или мнении. Правильного ответа нет — важна речь.",
-    hintLabel: "Структура",
-    hint: "Мнение (3 сек) → причина (10 сек) → пример из жизни (7 сек)",
-  },
-];
-
-export const TOEFL_TASKS = [
-  {
-    part: "Speaking",
-    title: "Listen and Repeat",
-    text: "Слушаете короткие фразы и повторяете их как можно точнее. Важны произношение, ритм и интонация.",
-    hint: "Тренируйте shadowing: повторяйте за диктором с задержкой в полсекунды.",
-  },
-  {
-    part: "Speaking",
-    title: "Take an Interview",
-    text: "Отвечаете на вопросы интервьюера на повседневные и учебные темы.",
-    hint: "Мнение → причина → пример. Говорите полными предложениями, без длинных пауз.",
-  },
-  {
-    part: "Writing",
-    title: "Build a Sentence",
-    text: "Собираете грамматически верное предложение из предложенных слов.",
-    hint: "Сначала найдите подлежащее и сказуемое, затем расставьте остальное.",
-  },
-  {
-    part: "Writing",
-    title: "Write an Email",
-    text: "Пишете письмо по ситуации: просьба, жалоба, предложение.",
-    hint: "Приветствие → цель письма → 2–3 пункта → вежливое завершение.",
-  },
-  {
-    part: "Writing",
-    title: "Academic Discussion",
-    text: "Пишете свой ответ в учебной онлайн-дискуссии.",
-    hint: "Чётко займите позицию и добавьте аргумент, которого нет у других участников.",
-  },
-];
-
-
-
-
-
-export const TYPING_URL = "https://blindtyping.com";
-
-
-/* ---------- Официальная подготовка (по экзаменам) ---------- */
-
-export interface PrepLink {
-  title: string;
-  note: string;
-  url: string;
-  kind: "video" | "official";
-  free?: boolean;
-}
-
-export const PREP: Record<string, PrepLink[]> = {
-  det: [
-    { kind: "video", title: "Содержимое экзамена DET", note: "Что вас ждёт на экзамене", url: "https://youtu.be/VttOg1fbsa8" },
-    { kind: "video", title: "Установка телефона", note: "Как правильно разместить вторую камеру", url: "https://youtu.be/iUoD3HtkZco" },
-    { kind: "video", title: "Сканирование комнаты", note: "Как показать комнату оператору", url: "https://youtu.be/drzzC6fzO9c" },
-    { kind: "video", title: "Сканирование ушей", note: "Важный момент прокторинга", url: "https://youtu.be/DnDQVrzWhxg" },
-    { kind: "official", title: "Официальный сайт Duolingo English Test", note: "Описание теста, требования, покупка", url: "https://englishtest.duolingo.com" },
-  ],
-  toefl: [
-    { kind: "video", title: "Правила и рекомендации TOEFL", note: "Общий обзор перед экзаменом", url: "https://youtu.be/xPvzUh3vu2k" },
-    { kind: "video", title: "Установка приложения TOEFL", note: "Технические шаги перед экзаменом", url: "https://www.youtube.com/watch?v=2LA5j2AI8PE" },
-    { kind: "video", title: "Проверка личности", note: "Верификация перед стартом", url: "https://www.youtube.com/watch?v=c4CLkfr9J-k" },
-    { kind: "video", title: "Настройка второй камеры", note: "Как правильно установить телефон", url: "https://www.youtube.com/watch?v=vXJao7t2px0" },
-    { kind: "video", title: "Ошибки, которые нельзя повторять", note: "Изучите до экзамена", url: "https://www.youtube.com/watch?v=oy2fh-Rhm0E" },
-    { kind: "official", title: "Официальная подготовка TOEFL", note: "Материалы и практика от ETS", url: "https://www.ets.org/toefl/test-takers/ibt/prepare.html" },
-  ],
-  gmat: [
-    { kind: "official", free: true, title: "GMAT Official Starter Kit", note: "70 реальных вопросов + 2 полных пробных экзамена", url: "https://www.mba.com/gmatfocusprep" },
-    { kind: "official", free: true, title: "Official Practice Exams 1 и 2", note: "Тот же алгоритм, тайминг и шкала, что на экзамене", url: "https://mba.com/exams-and-exam-prep/gmat-exam-prep/gmat-official-practice-exams-and-questions" },
-    { kind: "official", title: "Вся официальная подготовка GMAT", note: "Official Guide, банки вопросов, экзамены 3–6", url: "https://www.mba.com/prep-for-the-exam" },
-  ],
-  gre: [
-    { kind: "official", free: true, title: "POWERPREP Online", note: "2 бесплатных пробных теста в формате GRE", url: "https://www.ets.org/gre/powerprep" },
-    { kind: "official", title: "Официальная подготовка GRE", note: "Разбор секций, примеры вопросов и эссе", url: "https://www.ets.org/gre/prepare" },
-  ],
-  csca: [
-    { kind: "official", title: "Официальный сайт CSCA", note: "Даты сессий, предметы, регистрация и результаты", url: "https://www.csca.cn" },
-  ],
-};
-
-/* ---------- Регистрация и покупка экзамена ---------- */
-
-export interface RegStep {
-  title: string;
-  text: string;
-  tip?: string;
-}
-
-export interface Registration {
-  examId: string;
-  name: string;
-  url: string;
-  urlLabel: string;
-  prepare: string[];
-  steps: RegStep[];
-  mistakes: string[];
-}
-
-export const REGISTRATION: Record<string, Registration[]> = {
-  duolingo: [
-    {
-      examId: "det",
-      name: "Duolingo English Test",
-      url: "https://englishtest.duolingo.com",
-      urlLabel: "englishtest.duolingo.com",
-      prepare: ["Паспорт", "Банковская карта для оплаты", "Компьютер с камерой и микрофоном", "Телефон (вторая камера)"],
-      steps: [
-        { title: "Откройте официальный сайт", text: "Перейдите на englishtest.duolingo.com и нажмите Get started / Sign up.", tip: "Вводите адрес вручную — остерегайтесь поддельных сайтов." },
-        { title: "Создайте аккаунт", text: "Зарегистрируйтесь через почту или Google. Имя указывайте латиницей — точно как в паспорте." },
-        { title: "Купите тест", text: "Нажмите Buy test, оплатите $70 банковской картой. Квитанция придёт на почту." },
-        { title: "Установите приложение", text: "Скачайте официальное приложение Duolingo English Test на компьютер и проверьте камеру, микрофон и звук." },
-        { title: "Пройдите тест в удобное время", text: "Дату выбирать не нужно — тест сдаётся в любое время, когда вы готовы." },
-        { title: "Получите результат", text: "Результат приходит примерно через 48 часов. Отправка баллов в университеты — из личного кабинета." },
-      ],
-      mistakes: ["Имя в аккаунте не совпадает с паспортом", "Покупка теста на неофициальном сайте", "Не проверили технику до начала"],
-    },
-  ],
-  toefl: [
-    {
-      examId: "toefl",
-      name: "TOEFL iBT",
-      url: "https://www.ets.org/mytoefl",
-      urlLabel: "ets.org/mytoefl",
-      prepare: ["Паспорт", "Банковская карта (Visa / Mastercard)", "Электронная почта", "Компьютер для Home Edition"],
-      steps: [
-        { title: "Создайте ETS-аккаунт", text: "Зайдите на ets.org/mytoefl и нажмите Create account. Имя и дата рождения — точно как в паспорте, латиницей." },
-        { title: "Начните регистрацию", text: "В личном кабинете выберите Register for a test → TOEFL iBT." },
-        { title: "Выберите формат", text: "Home Edition (из дома) или тестовый центр. Для Home Edition проверьте требования к компьютеру и комнате." },
-        { title: "Выберите дату и время", text: "Выберите свободный слот в календаре. Популярные даты разбирают заранее — бронируйте за 2–3 недели." },
-        { title: "Оплатите", text: "Оплатите картой. Стоимость зависит от страны — итог виден перед оплатой." },
-        { title: "Проверьте подтверждение", text: "На почту придёт письмо с датой и инструкциями. Пройдите проверки, которые ETS просит выполнить до экзамена." },
-      ],
-      mistakes: ["Опечатка в имени — с ней не допустят к экзамену", "Не прошли проверку оборудования для Home Edition", "Оставили бронь на последний момент"],
-    },
-  ],
-  "gmat-gre": [
-    {
-      examId: "gmat",
-      name: "GMAT",
-      url: "https://www.mba.com",
-      urlLabel: "mba.com",
-      prepare: ["Паспорт", "Банковская карта", "Электронная почта"],
-      steps: [
-        { title: "Создайте аккаунт на mba.com", text: "Нажмите Sign in / Register и заполните профиль. Имя — точно как в паспорте." },
-        { title: "Выберите Schedule the exam", text: "В личном кабинете перейдите к записи на GMAT." },
-        { title: "Выберите формат", text: "Онлайн из дома ($300) или тестовый центр ($275)." },
-        { title: "Выберите дату и время", text: "Выберите удобный слот. Для центра — ближайший город." },
-        { title: "Оплатите и получите подтверждение", text: "После оплаты придёт письмо с деталями записи." },
-      ],
-      mistakes: ["Имя в профиле не совпадает с паспортом", "Не проверили требования к онлайн-формату"],
-    },
-    {
-      examId: "gre",
-      name: "GRE",
-      url: "https://www.ets.org/mygre",
-      urlLabel: "ets.org/mygre",
-      prepare: ["Паспорт", "Банковская карта", "Электронная почта"],
-      steps: [
-        { title: "Создайте ETS-аккаунт", text: "На ets.org/mygre нажмите Create account. Имя — точно как в паспорте." },
-        { title: "Выберите Register / Find test centers", text: "Выберите GRE General Test." },
-        { title: "Выберите формат", text: "GRE at Home или тестовый центр." },
-        { title: "Выберите дату и время", text: "Выберите свободный слот." },
-        { title: "Оплатите $249", text: "После оплаты придёт подтверждение на почту." },
-      ],
-      mistakes: ["Опечатка в имени", "Не проверили требования GRE at Home к комнате и компьютеру"],
-    },
-  ],
-  csca: [
-    {
-      examId: "csca",
-      name: "CSCA",
-      url: "https://www.csca.cn",
-      urlLabel: "csca.cn",
+    allowed: [
+      "Оригинал загранпаспорта",
+      "Черновик только в том виде, который указан в вашем допуске",
+    ],
+    banned: [
+      "Калькулятор",
+      "Беспроводные наушники",
+      "Внешний монитор и защитная плёнка на экране",
+      "Другие люди в комнате",
+      "Закрывать или отключать любую из камер",
+    ],
+    registration: {
       prepare: [
-        "Загранпаспорт — единственный принимаемый документ",
-        "Цифровое фото на белом фоне",
-        "Личная почта (один аккаунт = один кандидат)",
+        "Загранпаспорт, другие документы не принимают",
+        "Цифровое фото 33 × 48 мм на белом фоне",
+        "Личная почта: один адрес на одного человека",
         "Карта, WeChat Pay или Alipay",
       ],
       steps: [
-        { title: "Узнайте требования университета", text: "Уточните, какие предметы и на каком языке нужны вашей программе.", tip: "Математику, физику и химию можно сдавать на китайском или английском." },
-        { title: "Создайте аккаунт на csca.cn", text: "Нажмите Sign Up вверху сайта (переключатель китайский / английский — рядом). Используйте личную почту, которой будете пользоваться долго." },
-        { title: "Заполните профиль", text: "Имя — точно как в загранпаспорте. Загрузите фото по требованиям сайта." },
-        { title: "Выберите предметы и сессию", text: "Отметьте нужные предметы, язык и дату сессии. Даты регистрации публикуются на главной странице csca.cn." },
-        { title: "Оплатите", text: "450 ¥ за один предмет или 700 ¥ за два и более — картой, WeChat Pay или Alipay." },
-        { title: "Скачайте допуск", text: "После подтверждения скачайте admission ticket и сохраните подтверждение оплаты." },
+        {
+          title: "Уточните предметы в вузе",
+          text: "Требования зависят от программы. Лишний предмет не поможет, а недостающий закроет поступление.",
+        },
+        {
+          title: "Создайте аккаунт на csca.cn",
+          text: "Кнопка регистрации вверху сайта, рядом переключатель на английский.",
+          press: "Sign Up",
+        },
+        {
+          title: "Заполните профиль",
+          text: "Имя точно как в загранпаспорте. Загрузите фото и скан паспорта.",
+        },
+        {
+          title: "Выберите сессию и предметы",
+          text: "Регистрация открыта около недели. Следующая сессия 23–24 января 2027, даты записи смотрите на главной csca.cn.",
+          press: "Register Now",
+        },
+        {
+          title: "Оплатите",
+          text: "450 ¥ за один предмет или 700 ¥ за два и больше.",
+        },
+        {
+          title: "Скачайте допуск",
+          text: "Admission ticket появится в кабинете. Сохраните его вместе с чеком.",
+        },
       ],
-      mistakes: ["Регистрация на неофициальном сайте", "Имя не совпадает с паспортом", "Пропустили окно регистрации"],
+      mistakes: [
+        "Пропустили короткое окно регистрации",
+        "Зарегистрировались на сайте-посреднике",
+        "Узнали про запрет Mac в день экзамена",
+      ],
     },
+    after: [
+      "Результат появится в кабинете в течение 10 рабочих дней",
+      "За каждый предмет отдельный балл от 0 до 100",
+      "Проверьте, в каком виде вуз принимает результат",
+    ],
+  },
+  {
+    id: "gmat",
+    short: "GMAT",
+    name: "GMAT",
+    lead: "Экзамен для MBA и бизнес-магистратуры. Три секции по 45 минут, эссе и геометрии больше нет.",
+    facts: [
+      { label: "Длительность", value: "2 ч 15 мин" },
+      { label: "Результат", value: "предв. сразу" },
+      { label: "Шкала", value: "205–805" },
+      { label: "Действует", value: "5 лет" },
+    ],
+    site: "https://www.mba.com",
+    siteLabel: "mba.com",
+    pdf: "/pdf/ExamAssist-GMAT.pdf",
+    pricing: {
+      currency: "$",
+      baseLabel: "Где сдаёте",
+      bases: [
+        { id: "center", label: "Тестовый центр", price: 275 },
+        { id: "online", label: "Онлайн из дома", price: 300 },
+      ],
+      options: [],
+      fees: [
+        { label: "Перенос больше чем за 60 дней (центр / онлайн)", value: "$55 / $60" },
+        { label: "Перенос за 15–60 дней", value: "$110 / $120" },
+        { label: "Перенос за 14 дней и меньше", value: "$165 / $180" },
+        { label: "Меньше чем за 24 часа", value: "перенести нельзя" },
+      ],
+      tip: "За срочную запись доплаты нет, зато поздний перенос стоит до $180. Выбирайте дату, в которой уверены.",
+    },
+    apps: [
+      {
+        name: "OnVUE",
+        device: "computer",
+        when: "Проверка системы до оплаты и за день",
+        what: "Программа для онлайн-GMAT. Для сдачи в центре не нужна.",
+        steps: [
+          "Запустите проверку системы на том же компьютере и в той же сети",
+          "Скачайте OnVUE по ссылке из кабинета mba.com",
+          "Отключите VPN и второй монитор",
+        ],
+        url: "https://www.mba.com",
+        urlLabel: "Кабинет mba.com",
+      },
+      {
+        name: "Белая доска",
+        device: "account",
+        when: "Купить за неделю",
+        what: "Физическая доска до 30 × 50 см, до двух маркеров и губка. Есть и экранная доска.",
+        steps: ["Без клеток и надписей", "Проверьте маркеры до входа", "Бумага запрещена"],
+        url: "https://www.gmac.com/resources/learners/how-to-apply/exams-preparation/gmat-whiteboard",
+        urlLabel: "Требования GMAC",
+      },
+    ],
+    videos: [
+      { id: "jE6n6PQpAys", title: "GMAT онлайн: что будет в день экзамена", source: "YouTube" },
+      { id: "yPGn61t5Arw", title: "Онлайн-GMAT: правила и риски", source: "GMAT Ninja" },
+      { id: "SrOucvgoc90", title: "Quant в новом GMAT", source: "Manhattan Prep" },
+      { id: "xEmQZTeo6hg", title: "Verbal в новом GMAT", source: "Manhattan Prep" },
+      { id: "TQ6uBGuptkI", title: "Data Insights: Two-Part Analysis", source: "GMAT Ninja" },
+    ],
+    links: [
+      { title: "GMAT Official Starter Kit", note: "70 вопросов и 2 полных пробных теста, бесплатно", url: "https://www.mba.com/gmatfocusprep" },
+      { title: "Вся официальная подготовка", note: "Пробные тесты 3–6, Official Guide", url: "https://www.mba.com/prep-for-the-exam" },
+    ],
+    tasksTitle: "Секции",
+    tasks: [
+      {
+        group: "45 минут",
+        title: "Quantitative Reasoning",
+        meta: "21 вопрос",
+        text: "Арифметика и алгебра, без калькулятора.",
+        how: "Чуть больше 2 минут на вопрос. Подставляйте числа, если алгебра затягивает.",
+      },
+      {
+        group: "45 минут",
+        title: "Verbal Reasoning",
+        meta: "23 вопроса",
+        text: "Чтение и критическое мышление.",
+        how: "Сначала найдите вывод автора, потом читайте варианты.",
+      },
+      {
+        group: "45 минут",
+        title: "Data Insights",
+        meta: "20 вопросов",
+        text: "Таблицы, графики, достаточность данных. Калькулятор есть.",
+        how: "Прочитайте вопрос до таблицы, чтобы знать, что искать.",
+      },
+    ],
+    checklist: [
+      {
+        when: "За неделю",
+        items: ["Имя на mba.com как в паспорте", "Куплена доска нужного размера", "Официальный пробный тест пройден"],
+      },
+      {
+        when: "За день",
+        items: ["Проверка системы OnVUE пройдена", "Решён порядок секций", "Комната и стол готовы"],
+      },
+      {
+        when: "Перед стартом",
+        items: ["Паспорт рядом", "VPN и второй монитор отключены", "Телефон убран после регистрации"],
+      },
+    ],
+    allowed: [
+      "Белая доска до 30 × 50 см и до двух маркеров",
+      "Экранная доска внутри теста",
+      "Экранный калькулятор только в Data Insights",
+    ],
+    banned: ["Бумага и ручка", "Наушники, часы, телефон во время теста", "Второй монитор", "Другие люди в комнате", "Выход из кадра вне перерыва"],
+    registration: {
+      prepare: ["Действующий паспорт", "Банковская карта", "Почта"],
+      steps: [
+        { title: "Создайте аккаунт на mba.com", text: "Имя точно как в паспорте.", press: "Create account" },
+        { title: "Откройте запись", text: "Выберите GMAT Exam в кабинете.", press: "Schedule exam" },
+        { title: "Выберите формат", text: "Центр за $275 или онлайн за $300. Для онлайна сначала проверьте компьютер." },
+        { title: "Выберите дату", text: "Онлайн доступен круглосуточно, центр зависит от города." },
+        { title: "Оплатите", text: "Придёт письмо с деталями. Проверьте часовой пояс." },
+      ],
+      mistakes: ["Перенос в последние две недели за $165–180", "Доска больше разрешённой", "Рабочий ноутбук с корпоративной защитой"],
+    },
+    after: ["Предварительный балл виден сразу", "Официальный отчёт появится в кабинете mba.com", "Результат действует 5 лет"],
+  },
+  {
+    id: "gre",
+    short: "GRE",
+    name: "GRE General Test",
+    lead: "Экзамен для магистратуры, PhD и многих MBA. Меньше двух часов, из дома или в центре.",
+    facts: [
+      { label: "Длительность", value: "≈ 1 ч 58 мин" },
+      { label: "Результат", value: "8–10 дней" },
+      { label: "Шкала", value: "260–340" },
+      { label: "Действует", value: "5 лет" },
+    ],
+    site: "https://www.ets.org/gre",
+    siteLabel: "ets.org/gre",
+    pdf: "/pdf/ExamAssist-GRE.pdf",
+    pricing: {
+      currency: "$",
+      baseLabel: "Формат",
+      bases: [{ id: "gre", label: "Дом или центр", price: 249 }],
+      options: [],
+      fees: [
+        { label: "Перенос даты", value: "платный, не позже чем за 4 дня" },
+        { label: "POWERPREP Online, 2 пробных теста", value: "бесплатно" },
+        { label: "POWERPREP PLUS, тест с оценкой", value: "$44.95" },
+      ],
+      tip: "Два бесплатных теста POWERPREP ближе всего к реальному экзамену. Начните с них.",
+    },
+    apps: [
+      {
+        name: "ETS Secure Browser",
+        device: "computer",
+        when: "За 2–3 дня до экзамена",
+        what: "Тест дома идёт только в нём. Для центра не нужен.",
+        steps: [
+          "Скачайте браузер со страницы GRE at Home",
+          "Запустите внутри него Equipment Check",
+          "Закройте программы удалённого доступа",
+        ],
+        url: "https://www.ets.org/gre/test-takers/general-test/test-day/at-home-test-day.html",
+        urlLabel: "Страница ETS",
+      },
+      {
+        name: "Телефон или планшет",
+        device: "phone",
+        when: "Репетиция за день",
+        what: "Показать экран проктору и поставить второй камерой по инструкции на экране.",
+        steps: ["Зарядите и освободите место", "Веб-камера должна показать комнату на 360°", "Уши видны весь тест"],
+        url: "https://www.ets.org/gre/test-takers/general-test/test-day/at-home-test-day.html",
+        urlLabel: "Правила ETS",
+      },
+    ],
+    videos: [
+      { id: "YLEEAtHY3fc", title: "Введение в GRE и план подготовки", source: "GregMat" },
+      { id: "L_vHOjDnh6I", title: "Quant: с чего начать", source: "GRE Ninja" },
+      { id: "NXxz2uAiACk", title: "Quant: арифметика и алгебра", source: "GRE Ninja" },
+      { id: "ODcHjbeiftA", title: "Verbal: стратегия Text Completion", source: "GregMat" },
+    ],
+    links: [
+      { title: "POWERPREP Online", note: "2 официальных пробных теста, бесплатно", url: "https://www.ets.org/gre/powerprep" },
+      { title: "Подготовка от ETS", note: "Разбор секций и примеры вопросов", url: "https://www.ets.org/gre/prepare" },
+    ],
+    tasksTitle: "Секции",
+    tasks: [
+      { group: "Письмо", title: "Analytical Writing", meta: "1 эссе, 30 минут", text: "Аргумент по общей теме.", how: "3 минуты на план, 2 на проверку. Одна позиция, два-три примера." },
+      { group: "Язык", title: "Verbal Reasoning", meta: "27 вопросов, 41 минута", text: "Чтение и слова в контексте.", how: "Придумайте своё слово для пропуска до чтения вариантов." },
+      { group: "Математика", title: "Quantitative Reasoning", meta: "27 вопросов, 47 минут", text: "Школьная математика, калькулятор на экране.", how: "Проверяйте ноль, дробь и отрицательное число." },
+    ],
+    checklist: [
+      { when: "За неделю", items: ["Имя в аккаунте ETS как в паспорте", "Тест POWERPREP пройден", "Secure Browser установлен"] },
+      { when: "За день", items: ["Equipment Check пройден", "Готова доска или лист в прозрачном файле", "Комната и стол свободны"] },
+      { when: "Перед стартом", items: ["Письмо со ссылкой At Home Check-In открыто за 15 минут", "Паспорт рядом", "Дверь закрыта, программы закрыты"] },
+    ],
+    allowed: ["Белая доска или лист в прозрачном файле, стираемый маркер", "Экранный калькулятор", "Религиозный головной убор, если уши видны"],
+    banned: ["Наушники и маска", "Обычная бумага и ручка", "Другие люди в комнате", "Незапланированные перерывы", "Программы удалённого доступа"],
+    registration: {
+      prepare: ["Действующий паспорт", "Банковская карта", "Почта"],
+      steps: [
+        { title: "Создайте аккаунт ETS", text: "Имя точно как в паспорте.", press: "Create account" },
+        { title: "Начните запись", text: "Выберите GRE General Test.", press: "Register" },
+        { title: "Выберите формат", text: "Из дома или тестовый центр.", press: "Test at home" },
+        { title: "Выберите дату", text: "Дома тест доступен круглосуточно." },
+        { title: "Оплатите $249", text: "В письме будет ссылка At Home Check-In. Войти к проктору можно только по ней." },
+      ],
+      mistakes: ["Искали вход к проктору в браузере, а не в письме", "Не проверили оборудование", "Опечатка в имени"],
+    },
+    after: ["Баллы Verbal и Quant видны сразу после теста", "Официальный результат через 8–10 дней", "Результат действует 5 лет"],
+  },
+];
+
+export const getExams = (ids: string[]) => ids.map((id) => EXAMS.find((e) => e.id === id)!);
+
+/* ---------- Подарок и партнёрство ---------- */
+
+export const GIFT = {
+  title: "Speak Clear",
+  titleLine2: "in 21 Days",
+  subtitleEn: "The fast-track pronunciation method",
+  inside: [
+    "Метод CLEAR: пять рычагов понятной речи",
+    "Звуки, на которых спотыкаются русско- и казахоязычные",
+    "Ритм, паузы и слитная речь",
+    "План на 21 день по 15 минут",
   ],
 };
 
-/* ---------- Правила прокторинга (общая страница) ---------- */
-
-export const PROCTOR = {
-  wear: [
-    { icon: "👕", title: "Тёмная одежда", text: "Однотонная, с закрытой шеей." },
-    { icon: "👂", title: "Открытые уши", text: "Волосы убраны, уши видны камере." },
-    { icon: "⌚", title: "Без аксессуаров", text: "Снимите часы, серьги, украшения." },
-    { icon: "🧢", title: "Без головных уборов", text: "Кроме религиозных — по правилам экзамена." },
-  ],
-  need: [
-    { icon: "🪪", title: "Паспорт", text: "Оригинал, данные совпадают с регистрацией." },
-    { icon: "💻", title: "Компьютер", text: "Камера, микрофон, динамики — проверены заранее." },
-    { icon: "📱", title: "Телефон", text: "Заряд от 80% — если нужна вторая камера." },
-    { icon: "📶", title: "Интернет", text: "Проводной или сильный Wi‑Fi." },
-    { icon: "🚪", title: "Комната", text: "Тихая, закрытая дверь, хороший свет." },
-    { icon: "🧹", title: "Чистый стол", text: "Только ноутбук и подставка для телефона." },
-  ],
-  rules: [
-    { icon: "🎯", title: "В центре кадра", text: "Вы всё время видны камере." },
-    { icon: "👀", title: "Взгляд на экран", text: "Не смотрите по сторонам и вниз." },
-    { icon: "🤫", title: "Тишина", text: "Не говорите и не шепчите вне speaking-заданий." },
-    { icon: "📝", title: "Без записей", text: "Если правила экзамена прямо их не разрешают." },
-    { icon: "🙈", title: "Камеру не закрывать", text: "Ничем и никогда." },
-    { icon: "🧍", title: "Вы один в комнате", text: "Рядом не должно быть других людей." },
-    { icon: "🚫", title: "Не выходить из кадра", text: "До окончания теста." },
-    { icon: "✋", title: "Руки и лицо открыты", text: "Не закрывайте рот, глаза и уши." },
-  ],
+export const REFERRAL = {
+  amount: "10 000 ₸",
+  whatsappMessage: "Здравствуйте! Хочу стать партнёром ExamAssist и получать 10 000 ₸ за клиента.",
 };

@@ -7,3 +7,4 @@ out/
 *.log
 *.tsbuildinfo
 next-env.d.ts
+.pdf-html
