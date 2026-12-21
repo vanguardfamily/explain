@@ -5,11 +5,11 @@ import { Footer } from "@/components/Footer";
 import { GiftBook } from "@/components/GiftBook";
 import { Header } from "@/components/Header";
 import { Icon } from "@/components/Icon";
-import { BOOK_PDF, GIFT, REFERRAL } from "@/content/guide";
+import { BOOKS, GIFT, REFERRAL } from "@/content/guide";
 import { isLocale } from "@/lib/i18n";
 import { waLink } from "@/lib/wa";
 
-export const metadata: Metadata = { title: { absolute: "Подарок: книга Speak Clear, ExamAssist" } };
+export const metadata: Metadata = { title: { absolute: "Подарок: книга о произношении, ExamAssist" } };
 
 const CLEAR = [
   ["C", "Chunk", "Говорите мыслями по 3–6 слов, пауза между ними"],
@@ -30,8 +30,9 @@ export default async function Gift({ params }: { params: Promise<{ locale: strin
             <Link href="/" className="flex min-h-11 w-fit items-center gap-2 font-semibold hover:underline"><Icon name="back" /> На главную</Link>
             <p className="mt-6 font-bold">Подарок от нас</p>
             <h1 className="mt-2 text-[clamp(2.1rem,5vw,3.6rem)]">{GIFT.title} {GIFT.titleLine2}</h1>
-            <p className="mt-4 max-w-lg text-lg leading-relaxed">Авторская книга на простом английском о том, как быстро сделать речь понятной. Подходит для Speaking на TOEFL и Duolingo.</p>
-            <a href={BOOK_PDF} download className="btn btn-forest mt-7"><Icon name="down" /> Скачать книгу, PDF</a>
+            <p className="mt-4 max-w-lg text-lg leading-relaxed">Авторская книга о том, как быстро сделать английскую речь понятной. Объяснения на русском или казахском, примеры на английском. Подходит для Speaking на TOEFL и Duolingo.</p>
+            <p className="mt-7 font-bold">Скачать PDF</p>
+            <div className="mt-3 flex flex-wrap gap-3">{BOOKS.map((b) => (<a key={b.lang} href={b.pdf} download className="btn btn-forest"><Icon name="down" /> {b.label}</a>))}</div>
             <ul className="mt-8 grid gap-2.5">{GIFT.inside.map((x) => (<li key={x} className="flex gap-3 leading-snug"><Icon name="check" className="mt-0.5" />{x}</li>))}</ul>
           </div>
           <div className="flex justify-center"><GiftBook /></div>

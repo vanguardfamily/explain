@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { TYPING_URL, getExams, type ExamPage } from "@/content/guide";
+import { getExams, type ExamPage } from "@/content/guide";
 import { Block } from "./Block";
 import { Checklist } from "./Checklist";
 import { ExamLogo } from "./ExamLogo";
@@ -12,13 +12,13 @@ import { AllowBan, Support } from "./Shared";
 import { Videos } from "./Videos";
 
 const NAV = [
-  ["price", "Цена и доплаты"],
   ["apps", "Приложения"],
   ["prep", "Подготовка"],
   ["tasks", "Задания"],
   ["checklist", "Чеклист"],
   ["rules", "Правила"],
   ["support", "Сопровождение"],
+  ["price", "Оплата"],
 ];
 const DEVICE: Record<string, string> = { computer: "На компьютер", phone: "На телефон", account: "Для заметок" };
 
@@ -73,17 +73,13 @@ export function ExamGuide({ page }: { page: ExamPage }) {
 
       <div key={e.id}>
         <div className="wrap pt-8">
-          <a href={TYPING_URL} target="_blank" rel="noreferrer" className="flex items-center gap-4 rounded-2xl bg-white p-5 hover:text-accent">
+          <Link href="/typing" className="flex items-center gap-4 rounded-2xl bg-white p-5 hover:text-accent">
             <Icon name="keyboard" size={28} className="text-accent" />
-            <span className="flex-1 leading-snug"><b>Начните сегодня: 10 минут быстрой печати в день.</b> <span className="text-ink-soft">Бесплатный тренажёр blindtyping.com</span></span>
-            <Icon name="out" />
-          </a>
+            <span className="flex-1 leading-snug"><b>Печатаете медленно?</b> <span className="text-ink-soft">Проверьте скорость за минуту и начните тренироваться</span></span>
+            <Icon name="arrow" />
+          </Link>
         </div>
-        <Block id="price" title="Сколько стоит и за что доплата" text="Отметьте свою ситуацию, и сумма пересчитается.">
-          <PriceBuilder pricing={e.pricing} />
-        </Block>
-
-        <Block id="apps" tone="bg-paper-deep" title="Что подготовить заранее" text="В день экзамена на загрузку и проверку времени не будет.">
+        <Block id="apps" title="Что подготовить заранее" text="В день экзамена на загрузку и проверку времени не будет.">
           <ol className="grid gap-4">
             {e.apps.map((a) => (
               <li key={a.name} className="grid gap-6 rounded-2xl bg-white p-6 sm:p-8 md:grid-cols-[1fr_1.15fr] md:gap-10">
@@ -104,7 +100,7 @@ export function ExamGuide({ page }: { page: ExamPage }) {
           </ol>
         </Block>
 
-        <Block id="prep" title="Видео и материалы" text="Посмотрите по порядку, начиная с первого.">
+        <Block id="prep" tone="bg-paper-deep" title="Видео и материалы" text="Посмотрите по порядку, начиная с первого.">
           <Videos videos={e.videos} />
           <ul className="mt-8 border-t border-line">
             {e.links.map((l) => (
@@ -117,7 +113,7 @@ export function ExamGuide({ page }: { page: ExamPage }) {
           </ul>
         </Block>
 
-        <Block id="tasks" tone="bg-paper-deep" title={e.tasksTitle} text="Что будет на экзамене и как к этому подойти.">
+        <Block id="tasks" title={e.tasksTitle} text="Что будет на экзамене и как к этому подойти.">
           <ul className="divide-y divide-line border-y border-line">
             {e.tasks.map((t) => (
               <li key={t.title} className="grid gap-3 py-6 md:grid-cols-[1fr_1fr] md:gap-10">
@@ -132,19 +128,23 @@ export function ExamGuide({ page }: { page: ExamPage }) {
           </ul>
         </Block>
 
-        <Block id="checklist" title="Чеклист" text="Отметки сохранятся на этом устройстве, можно закрыть и вернуться.">
+        <Block id="checklist" tone="bg-paper-deep" title="Чеклист" text="Отметки сохранятся на этом устройстве, можно закрыть и вернуться.">
           <div className="rounded-2xl bg-white p-6 sm:p-8"><Checklist id={e.id} groups={e.checklist} /></div>
         </Block>
 
-        <Block id="rules" tone="bg-paper-deep" title="Правила экзамена" text="За нарушение результат могут аннулировать без возврата денег.">
+        <Block id="rules" title="Правила экзамена" text="За нарушение результат могут аннулировать без возврата денег.">
           <AllowBan allowed={e.allowed} banned={e.banned} />
           <Link href="/rules" className="mt-5 inline-flex items-center gap-1.5 font-bold text-accent underline underline-offset-4">Что надеть и как подготовить комнату<Icon name="arrow" size={18} /></Link>
         </Block>
 
-        <Block id="support" title="Как мы вас сопровождаем" text="Приезжаем, готовим технику и вас, а после экзамена помогаем с результатом.">
+        <Block id="support" tone="bg-paper-deep" title="Как мы вас сопровождаем" text="Приезжаем, готовим технику и вас, а после экзамена помогаем с результатом.">
           <Support />
           <h3 className="mt-10 text-xl">Когда ждать результат</h3>
           <ul className="mt-3 divide-y divide-line border-y border-line">{e.after.map((x) => (<li key={x} className="py-3.5">{x}</li>))}</ul>
+        </Block>
+
+        <Block id="price" title="Справочно: сколько берёт организатор" text="Экзамен вы оплачиваете сами на официальном сайте, не нам. Отметьте свою ситуацию, и сумма пересчитается.">
+          <PriceBuilder pricing={e.pricing} />
         </Block>
       </div>
     </>

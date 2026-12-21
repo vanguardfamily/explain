@@ -2,15 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { TYPING_URL } from "@/content/guide";
 import { waLink } from "@/lib/wa";
 import { Icon } from "./Icon";
 
 const TOOLS = [
   { href: "/registration", icon: "ticket", title: "Как записаться на экзамен", text: "Пошагово для каждого теста" },
   { href: "/rules", icon: "shield", title: "Правила прокторинга", text: "Что надеть, что можно и нельзя" },
-  { href: TYPING_URL, icon: "keyboard", title: "Тренажёр быстрой печати", text: "blindtyping.com, для Writing" },
-  { href: "/gift", icon: "down", title: "Книга в подарок", text: "Speak Clear in 21 Days, PDF" },
+  { href: "/typing", icon: "keyboard", title: "Быстрая печать", text: "Проверка скорости и тренажёр" },
+  { href: "/gift", icon: "down", title: "Книга в подарок", text: "Произношение, на русском и казахском" },
 ];
 
 export function Header() {

@@ -1,4 +1,4 @@
-import { CONTACTS } from "@/content/guide";
+import { CONTACTS, INDEPENDENT } from "@/content/guide";
 import { waDisplay, waLink } from "@/lib/wa";
 import { Icon } from "./Icon";
 
@@ -25,7 +25,10 @@ export function Footer({ title = "Остались вопросы? Напиши�
           ))}
         </ul>
       </div>
-      <div className="wrap pb-8 text-sm text-paper/60">© {new Date().getFullYear()} ExamAssist</div>
+      <div className="wrap grid gap-3 pb-8 text-sm leading-relaxed text-paper/70">
+        <p className="max-w-2xl">{INDEPENDENT}</p>
+        <p>© {new Date().getFullYear()} ExamAssist</p>
+      </div>
     </footer>
   );
 }

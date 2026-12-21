@@ -22,7 +22,14 @@ export const STATS = [
 ];
 
 export const TYPING_URL = "https://blindtyping.com";
-export const BOOK_PDF = "/pdf/Speak-Clear-in-21-Days.pdf";
+/* Книга о произношении на двух языках. */
+export const BOOKS = [
+  { lang: "ru", label: "На русском", pdf: "/pdf/ExamAssist-Proiznoshenie-RU.pdf" },
+  { lang: "kk", label: "На казахском", pdf: "/pdf/ExamAssist-Aitylym-KZ.pdf" },
+];
+
+export const INDEPENDENT =
+  "ExamAssist готовит и сопровождает. Мы не представляем организаторов экзаменов и не продаём экзамены: их вы оплачиваете сами на официальном сайте.";
 
 /* ---------- Типы ---------- */
 
@@ -101,7 +108,6 @@ export interface ExamPage {
   slug: string;
   title: string;
   subtitle: string;
-  from: string;
   logos: { src?: string; text?: string; alt: string }[];
   exams: string[];
 }
@@ -111,7 +117,6 @@ export const PAGES: ExamPage[] = [
     slug: "toefl",
     title: "TOEFL",
     subtitle: "Из дома или в центре, около 2 часов",
-    from: "$180",
     logos: [{ src: "/logos/toefl.svg", alt: "TOEFL" }],
     exams: ["toefl"],
   },
@@ -119,7 +124,6 @@ export const PAGES: ExamPage[] = [
     slug: "duolingo",
     title: "Duolingo",
     subtitle: "Только из дома, около 1 часа",
-    from: "$70",
     logos: [{ src: "/logos/duolingo-english-test.svg", alt: "Duolingo English Test" }],
     exams: ["det"],
   },
@@ -127,7 +131,6 @@ export const PAGES: ExamPage[] = [
     slug: "csca",
     title: "CSCA",
     subtitle: "Бакалавриат в Китае, 60–90 минут на предмет",
-    from: "450 ¥",
     logos: [{ src: "/logos/csca.png", alt: "CSCA" }],
     exams: ["csca"],
   },
@@ -135,7 +138,6 @@ export const PAGES: ExamPage[] = [
     slug: "gmat-gre",
     title: "GMAT / GRE",
     subtitle: "MBA, магистратура и PhD",
-    from: "$249",
     logos: [
       { text: "GMAT", alt: "GMAT" },
       { text: "GRE", alt: "GRE" },
@@ -154,14 +156,6 @@ export const SUPPORT = [
       "Проверяем интернет, приложения и комнату",
       "Проводим инструктаж: формат, правила, что скажет проктор",
       "Делаем пробный прогон в формате экзамена",
-    ],
-  },
-  {
-    title: "Во время экзамена вы одни",
-    items: [
-      "Специалист уходит до того, как проктор начнёт проверку",
-      "Тест вы сдаёте самостоятельно, этого требуют правила",
-      "При сбое пишите проктору или в поддержку экзамена",
     ],
   },
   {
@@ -193,11 +187,9 @@ export const EXAMS: Exam[] = [
     pdf: "/pdf/ExamAssist-TOEFL.pdf",
     pricing: {
       currency: "$",
-      baseLabel: "Страна сдачи",
+      baseLabel: "Тест",
       bases: [
-        { id: "kz", label: "Казахстан", price: 180 },
-        { id: "uz", label: "Узбекистан", price: 200 },
-        { id: "kg", label: "Кыргызстан", price: 200 },
+        { id: "kz", label: "TOEFL в Казахстане", price: 180 },
       ],
       options: [
         {
@@ -343,7 +335,6 @@ export const EXAMS: Exam[] = [
     banned: [
       "Наушники и гарнитура",
       "Часы, украшения, маска на лице",
-      "Другие люди в комнате",
       "Разговоры с собой, взгляд мимо экрана, выход из кадра",
       "Перерывы",
     ],
@@ -543,7 +534,6 @@ export const EXAMS: Exam[] = [
       "Заметки, бумага, ручка",
       "Наушники и любые аудиоустройства",
       "Второй монитор",
-      "Другие люди в комнате",
       "Трогать телефон после установки, смотреть мимо экрана, вставать",
     ],
     registration: {
@@ -733,7 +723,6 @@ export const EXAMS: Exam[] = [
       "Калькулятор",
       "Беспроводные наушники",
       "Внешний монитор и защитная плёнка на экране",
-      "Другие люди в комнате",
       "Закрывать или отключать любую из камер",
     ],
     registration: {
@@ -891,7 +880,7 @@ export const EXAMS: Exam[] = [
       "Экранная доска внутри теста",
       "Экранный калькулятор только в Data Insights",
     ],
-    banned: ["Бумага и ручка", "Наушники, часы, телефон во время теста", "Второй монитор", "Другие люди в комнате", "Выход из кадра вне перерыва"],
+    banned: ["Бумага и ручка", "Наушники, часы, телефон во время теста", "Второй монитор", "Выход из кадра вне перерыва"],
     registration: {
       prepare: ["Действующий паспорт", "Банковская карта", "Почта"],
       steps: [
@@ -977,7 +966,7 @@ export const EXAMS: Exam[] = [
       { when: "Перед стартом", items: ["Письмо со ссылкой At Home Check-In открыто за 15 минут", "Паспорт рядом", "Дверь закрыта, программы закрыты"] },
     ],
     allowed: ["Белая доска или лист в прозрачном файле, стираемый маркер", "Экранный калькулятор", "Религиозный головной убор, если уши видны"],
-    banned: ["Наушники и маска", "Обычная бумага и ручка", "Другие люди в комнате", "Незапланированные перерывы", "Программы удалённого доступа"],
+    banned: ["Наушники и маска", "Обычная бумага и ручка", "Незапланированные перерывы", "Программы удалённого доступа"],
     registration: {
       prepare: ["Действующий паспорт", "Банковская карта", "Почта"],
       steps: [
@@ -998,14 +987,14 @@ export const getExams = (ids: string[]) => ids.map((id) => EXAMS.find((e) => e.i
 /* ---------- Подарок и партнёрство ---------- */
 
 export const GIFT = {
-  title: "Speak Clear",
-  titleLine2: "in 21 Days",
-  subtitleEn: "The fast-track pronunciation method",
+  title: "Говори чище",
+  titleLine2: "за 3 дня",
+  subtitle: "Английское произношение по методу CLEAR",
   inside: [
     "Метод CLEAR: пять рычагов понятной речи",
     "Звуки, на которых спотыкаются русско- и казахоязычные",
     "Ритм, паузы и слитная речь",
-    "План на 21 день по 15 минут",
+    "План на 3 дня: утром, днём и вечером по 15 минут",
   ],
 };
 

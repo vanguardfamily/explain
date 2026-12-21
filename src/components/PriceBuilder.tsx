@@ -68,7 +68,7 @@ export function PriceBuilder({ pricing: p }: { pricing: Pricing }) {
           ))}
         </ul>
         <p className="mt-4 text-[0.95rem] font-semibold leading-snug">{p.tip}</p>
-        <p className="mt-4 text-sm leading-snug text-ink/70">Это цена организатора экзамена, проверено: {PRICES_CHECKED}. Налог и точная сумма видны при оплате.</p>
+        <p className="mt-4 text-sm leading-snug text-ink/70">Цена организатора, проверено: {PRICES_CHECKED}. Налог и точная сумма видны при оплате.</p>
       </div>
     </div>
   );

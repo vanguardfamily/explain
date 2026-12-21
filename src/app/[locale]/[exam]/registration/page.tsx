@@ -27,8 +27,8 @@ export default async function Registration({ params }: Props) {
       <section className="forest">
         <div className="wrap pb-14 pt-4">
           <Link href={`/${page.slug}`} className="flex min-h-11 w-fit items-center gap-2 font-semibold text-paper/80 hover:text-sun"><Icon name="back" /> Гид по {page.title}</Link>
-          <h1 className="mt-6 max-w-3xl text-[clamp(1.75rem,4vw,3rem)]">Как записаться на {page.title} и оплатить</h1>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-paper/85">Идите по шагам. Чёрная метка показывает, какую кнопку искать на сайте.</p>
+          <h1 className="mt-6 max-w-3xl text-[clamp(1.75rem,4vw,3rem)]">Как записаться на {page.title}</h1>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-paper/85">Идите по шагам на официальном сайте экзамена. Чёрная метка показывает, какую кнопку искать на сайте.</p>
           {list.length > 1 ? <div className="mt-6 flex gap-3">{list.map((e) => (<a key={e.id} href={"#" + e.id} className="btn btn-line">{e.short}</a>))}</div> : null}
         </div>
       </section>

@@ -22,7 +22,7 @@ export function Support() {
   return (
     <ol className="grid gap-px overflow-hidden rounded-2xl">
       {SUPPORT.map((s, i) => (
-        <li key={s.title} className={"grid gap-4 p-6 sm:p-8 md:grid-cols-[15rem_1fr] md:gap-10 " + (i === 1 ? "bg-sun" : "bg-white")}>
+        <li key={s.title} className={"grid gap-4 p-6 sm:p-8 md:grid-cols-[15rem_1fr] md:gap-10 " + (i === 0 ? "bg-sun" : "bg-white")}>
           <h3 className="text-xl">{s.title}</h3>
           <ul className="grid gap-2.5">
             {s.items.map((x) => (<li key={x} className="flex gap-3 leading-snug"><Icon name="check" className="mt-0.5 text-accent" />{x}</li>))}

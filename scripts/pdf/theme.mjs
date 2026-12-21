@@ -4,6 +4,8 @@ const F = pathToFileURL(process.env.FONTS ?? "/home/claude/pdf/node_modules").hr
 export const head = (css) => `<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <link rel="stylesheet" href="${F}/@fontsource-variable/unbounded/index.css">
 <link rel="stylesheet" href="${F}/@fontsource-variable/manrope/index.css">
+<link rel="stylesheet" href="${F}/@fontsource-variable/onest/index.css">
+<link rel="stylesheet" href="${F}/@fontsource-variable/montserrat/index.css">
 <link rel="stylesheet" href="${F}/@fontsource/noto-sans/400.css">
 <link rel="stylesheet" href="${F}/@fontsource/noto-sans/600.css">
 <style>

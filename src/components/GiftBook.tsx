@@ -23,14 +23,14 @@ export function GiftBook({ small = false }: { small?: boolean }) {
       <div className="book" aria-hidden="true">
         <div className="book-back" />
         <div className="book-spine">
-          <span>SPEAK CLEAR · EXAMASSIST</span>
+          <span>ГОВОРИ ЧИЩЕ · EXAMASSIST</span>
         </div>
         <div className="book-edge" />
         <div className="book-edge-top" />
         <div className="book-page">
-          <h5>Chapter 1</h5>
+          <h5>День 1</h5>
           <p>
-            The <span className="ipa">/θ/</span> and <span className="ipa">/ð/</span> sounds: think, three, this, that.
+            Звуки <span className="ipa">/θ/</span> и <span className="ipa">/ð/</span>: think, three, this, that.
           </p>
           <div className="lines">
             <i style={{ width: "92%" }} />
@@ -44,13 +44,13 @@ export function GiftBook({ small = false }: { small?: boolean }) {
         <div className="book-cover">
           <div className="book-cover-inside" />
           <div className="book-cover-front">
-            <span className="bk-tag">Pronunciation</span>
+            <span className="bk-tag">Произношение</span>
             <p className="bk-title">
               {GIFT.title}
               <br />
               <span>{GIFT.titleLine2}</span>
             </p>
-            <p className="bk-sub">{GIFT.subtitleEn}</p>
+            <p className="bk-sub">{GIFT.subtitle}</p>
             <div className="bk-wave">
               {WAVE.map((h, i) => (
                 <i key={i} style={{ height: `${h * 100}%`, animationDelay: `${-i * 0.11}s` }} />
