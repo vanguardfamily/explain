@@ -57,5 +57,6 @@ const RULES: [RegExp, string][] = [
   [/камер/i, "camera"],
   [/бумаг|черновик|заметк/i, "paper"],
   [/телефон/i, "phone"],
+  [/компьютер/i, "screen"],
 ];
 export const artFor = (text: string) => (/второй камерой/.test(text) && !/документ/i.test(text) ? "phone" : (RULES.find(([r]) => r.test(text))?.[1] ?? "list"));

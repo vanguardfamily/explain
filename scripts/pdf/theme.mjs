@@ -1,7 +1,12 @@
 /* Общие шрифты и цвета для PDF. FONTS указывает на папку node_modules с пакетами @fontsource. */
 import { pathToFileURL } from "node:url";
 const F = pathToFileURL(process.env.FONTS ?? "/home/claude/pdf/node_modules").href;
-export const head = (css) => `<!doctype html><html lang="ru"><head><meta charset="utf-8">
+/* В Unbounded и Manrope нет казахских букв, поэтому у казахских PDF другие шрифты. */
+const KK = `body{font-family:"Onest Variable","Noto Sans",sans-serif}
+h1,h2,h3,.d{font-family:"Montserrat Variable",sans-serif;font-weight:900;letter-spacing:-.035em}
+.brand{font-family:"Unbounded Variable",sans-serif;font-weight:750}
+.steps{gap:12px 38px;margin-top:18px}.steps p{font-size:17.5px}`;
+export const head = (css, lang = "ru") => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="${F}/@fontsource-variable/unbounded/index.css">
 <link rel="stylesheet" href="${F}/@fontsource-variable/manrope/index.css">
 <link rel="stylesheet" href="${F}/@fontsource-variable/onest/index.css">
@@ -18,4 +23,4 @@ ul,ol{list-style:none}
 a{color:inherit}
 .page{position:relative;overflow:hidden;break-after:page}
 .page:last-child{break-after:auto}
-${css}</style></head><body>`;
+${css}${lang === "kk" ? KK : ""}</style></head><body>`;

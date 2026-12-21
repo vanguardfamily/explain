@@ -71,31 +71,31 @@ h2{font-size:38px;margin-bottom:10px}
 .cta{display:inline-block;margin-top:22px;background:var(--sun);color:var(--ink);padding:16px 26px;border-radius:99px;font-weight:800;font-size:19px}
 `;
 const money = (p, v) => (p.currency === "$" ? `$${v}` : `${v} ¥`);
-export default function deck(e, page, { SUPPORT, PRICES_CHECKED, CONTACTS, INDEPENDENT, ART, artFor }, pub) {
+export default function deck(e, page, { SUPPORT, PRICES_CHECKED, CONTACTS, INDEPENDENT, ART }, pub, lang, t) {
   const logo = page.logos.find((l) => l.src) && page.exams.length === 1 ? page.logos[0] : null;
   const img = logo ? `<img src="data:image/${logo.src.endsWith("svg") ? "svg+xml" : "png"};base64,${readFileSync(pub + logo.src).toString("base64")}">` : `<span class="d">${e.short}</span>`;
   let n = 1;
-  const foot = () => `<div class="foot"><span>ExamAssist, гид по ${e.short}</span><span>${++n}</span></div>`;
+  const foot = () => `<div class="foot"><span>ExamAssist, ${t("Гид по {x}", { x: e.short }).replace(/^Г/, "г")}</span><span>${++n}</span></div>`;
   const p = e.pricing;
   const li = (a) => a.map((x) => `<li>${x}</li>`).join("");
   const pic = (n) => `<svg viewBox="0 0 64 64">${ART[n].f.map((d) => `<path class="f" d="${d}"/>`).join("")}${[...ART[n].s, ...(ART[n].m ?? [])].map((d) => `<path d="${d}"/>`).join("")}</svg>`;
-  const rules = (a) => a.map((x) => `<li>${pic(artFor(x))}<span>${x}</span></li>`).join("");
+  const rules = (a, art) => a.map((x, i) => `<li>${pic(art[i])}<span>${x}</span></li>`).join("");
   const s = [];
   s.push(`<section class="page cover"><div><span class="plate">${img}</span><h1>${e.name}</h1><p>${e.lead}</p></div>
-  <div class="ticket"><div class="t"><b>ExamAssist</b><span class="d">Главное за минуту</span></div><dl>${e.facts.map((f) => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join("")}</dl></div></section>`);
-  s.push(`<section class="page"><h2>Как записаться на экзамен</h2><p class="sub">Подготовьте: ${e.registration.prepare.map((x) => x[0].toLowerCase() + x.slice(1)).join("; ")}.</p>
+  <div class="ticket"><div class="t"><b>ExamAssist</b><span class="d">${t("Главное за минуту")}</span></div><dl>${e.facts.map((f) => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join("")}</dl></div></section>`);
+  s.push(`<section class="page"><h2>${t("Как записаться на экзамен")}</h2><p class="sub">${t("Подготовьте")}: ${e.registration.prepare.map((x) => x[0].toLowerCase() + x.slice(1)).join("; ")}.</p>
   <ol class="steps">${e.registration.steps.map((x, i) => `<li><span class="n d">${i + 1}</span><b>${x.title}</b><p>${x.text}</p>${x.press ? `<span class="press">${x.press}</span>` : ""}</li>`).join("")}</ol>${foot()}</section>`);
-  s.push(`<section class="page"><h2>Что установить и проверить заранее</h2><p class="sub">Не оставляйте это на день экзамена: на загрузку и проверку уходит время.</p>
+  s.push(`<section class="page"><h2>${t("Что установить и проверить заранее")}</h2><p class="sub">${t("Не оставляйте это на день экзамена: на загрузку и проверку уходит время.")}</p>
   <div class="apps" style="grid-template-columns:repeat(${e.apps.length},1fr)">${e.apps.map((a) => `<div><h3>${a.name}</h3><span class="w">${a.when}</span><p>${a.what}</p><ol>${a.steps.map((x, i) => `<li data-n="${i + 1}">${x}</li>`).join("")}</ol></div>`).join("")}</div>${foot()}</section>`);
-  s.push(`<section class="page"><h2>${e.tasksTitle}: что будет и как отвечать</h2>
+  s.push(`<section class="page"><h2>${e.tasksTitle}: ${t("что будет и как отвечать")}</h2>
   <ul class="tasks" style="grid-template-columns:repeat(${e.tasks.length === 4 ? 2 : 3},1fr)">${e.tasks.map((t) => `<li><b>${t.title}</b><small>${[t.group, t.meta].filter(Boolean).join(", ")}</small><p>${t.text}</p><p class="how">${t.how}</p></li>`).join("")}</ul>${foot()}</section>`);
-  s.push(`<section class="page forest"><h2>Чеклист</h2><p class="sub">Распечатайте страницу и отмечайте готовое.</p><div class="checks">${e.checklist.map((c) => `<div><h3>${c.when}</h3><ul>${li(c.items)}</ul></div>`).join("")}</div>${foot()}</section>`);
-  s.push(`<section class="page rules"><div class="y"><h2>Можно</h2><ul>${rules(e.allowed)}</ul></div><div><h2>Нельзя</h2><ul>${rules(e.banned)}</ul></div>${foot()}</section>`);
-  s.push(`<section class="page"><h2>Как вас сопровождает ExamAssist</h2><p class="sub">Помогаем до экзамена и после него.</p><div class="help">${SUPPORT.map((x) => `<div><h3>${x.title}</h3><ul>${li(x.items)}</ul></div>`).join("")}</div>${foot()}</section>`);
-  s.push(`<section class="page"><h2>Справочно: сколько берёт организатор</h2><p class="sub">Вы платите сами на официальном сайте, не нам. Проверено: ${PRICES_CHECKED}, точную сумму покажут при оплате.</p>
+  s.push(`<section class="page forest"><h2>${t("Чеклист")}</h2><p class="sub">${t("Распечатайте страницу и отмечайте готовое.")}</p><div class="checks">${e.checklist.map((c) => `<div><h3>${c.when}</h3><ul>${li(c.items)}</ul></div>`).join("")}</div>${foot()}</section>`);
+  s.push(`<section class="page rules"><div class="y"><h2>${t("Можно")}</h2><ul>${rules(e.allowed, e.art.allowed)}</ul></div><div><h2>${t("Нельзя")}</h2><ul>${rules(e.banned, e.art.banned)}</ul></div>${foot()}</section>`);
+  s.push(`<section class="page"><h2>${t("Как вас сопровождает ExamAssist")}</h2><p class="sub">${t("Помогаем до экзамена и после него.")}</p><div class="help">${SUPPORT.map((x) => `<div><h3>${x.title}</h3><ul>${li(x.items)}</ul></div>`).join("")}</div>${foot()}</section>`);
+  s.push(`<section class="page"><h2>${t("Справочно: сколько берёт организатор")}</h2><p class="sub">${t("Вы платите сами на официальном сайте, не нам. Проверено")}: ${PRICES_CHECKED}, ${t("точную сумму покажут при оплате")}.</p>
   <div class="price"><div class="bases">${p.bases.map((b) => `<div><span>${b.label}</span><span class="d">${money(p, b.price)}</span></div>`).join("")}</div>
   <div>${p.options.map((o) => `<div class="addon"><b>${o.label}</b><p>${o.note}</p><span class="d">+${money(p, o.add)}</span></div>`).join("")}<ul class="fees">${p.fees.map((f) => `<li><span>${f.label}</span><b>${f.value}</b></li>`).join("")}</ul></div></div><div class="tip">${p.tip}</div>${foot()}</section>`);
-  s.push(`<section class="page forest"><h2>Видео, материалы и контакты</h2><div class="last"><ul>${e.videos.map((v) => `<li><a href="https://youtu.be/${v.id}">${v.title}<span class="u">youtu.be/${v.id}</span></a></li>`).join("")}</ul>
-  <div><h3>После экзамена</h3><ul>${li(e.after)}</ul><a class="cta" href="https://wa.me/77477732345">WhatsApp +7 747 773 2345</a><p style="margin-top:16px;font-size:17px">${CONTACTS.websiteLabel}, официальный сайт экзамена: ${e.siteLabel}</p><p style="margin-top:10px;font-size:15px;color:#cfe8b4;line-height:1.4">${INDEPENDENT}</p></div></div>${foot()}</section>`);
-  return head(css) + s.join("") + "</body></html>";
+  s.push(`<section class="page forest"><h2>${t("Видео, материалы и контакты")}</h2><div class="last"><ul>${e.videos.map((v) => `<li><a href="https://youtu.be/${v.id}">${v.title}<span class="u">youtu.be/${v.id}</span></a></li>`).join("")}</ul>
+  <div><h3>${t("После экзамена")}</h3><ul>${li(e.after)}</ul><a class="cta" href="https://wa.me/77477732345">WhatsApp +7 747 773 2345</a><p style="margin-top:16px;font-size:17px">${CONTACTS.websiteLabel}, ${t("официальный сайт экзамена")}: ${e.siteLabel}</p><p style="margin-top:10px;font-size:15px;color:#cfe8b4;line-height:1.4">${INDEPENDENT}</p></div></div>${foot()}</section>`);
+  return head(css, lang) + s.join("") + "</body></html>";
 }

@@ -1,7 +1,7 @@
-/* Сцена «правильная комната»: шторы, свет, стол, вторая камера, закрытая дверь. */
-export function ExamScene() {
+/* Сцена «правильная комната»: шторы, стол, вторая камера, закрытая дверь. */
+export function ExamScene({ label }: { label: string }) {
   return (
-    <svg viewBox="0 0 560 384" className="scene h-auto w-full" role="img" aria-label="Человек за пустым столом: шторы закрыты, свет в лицо, телефон сбоку, дверь закрыта">
+    <svg viewBox="0 0 560 384" className="scene h-auto w-full" role="img" aria-label={label}>
       <g fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
         <path d="M10 370h540" />
         <path d="M24 56h116" />
@@ -10,9 +10,10 @@ export function ExamScene() {
         <path d="M442 104h92v266h-92z" fill="var(--accent-press)" />
         <path d="M458 122h60v88h-60zM458 230h60v120h-60z" opacity=".4" />
         <path d="M456 222v14" stroke="var(--sun)" strokeWidth="6" />
-        <path className="scene-glow" d="M246 74L150 288h270L324 74z" fill="var(--sun)" stroke="none" />
-        <path d="M285 0v40" />
-        <path d="M241 74c0-20 18-34 44-34s44 14 44 34z" fill="var(--sun)" stroke="var(--ink)" />
+        <circle cx="285" cy="176" r="118" fill="var(--sun)" opacity=".16" stroke="none" />
+        <circle cx="196" cy="62" r="26" fill="#fff" stroke="var(--ink)" />
+        <path d="M196 62v-13" stroke="var(--ink)" />
+        <path className="scene-hand" d="M196 62l11 7" stroke="var(--ink)" />
         <path d="M205 296c0-46 32-70 80-70s80 24 80 70z" fill="#fff" stroke="var(--ink)" />
         <path d="M270 200v24c0 14 30 14 30 0v-24" fill="var(--paper)" stroke="var(--ink)" />
         <path d="M250 160c-12-3-12 18 2 18M320 160c12-3 12 18-2 18" fill="var(--paper)" stroke="var(--ink)" />

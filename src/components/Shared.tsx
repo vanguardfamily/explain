@@ -1,19 +1,21 @@
-import { artFor } from "@/content/art";
-import { SUPPORT } from "@/content/guide";
+import type { SUPPORT } from "@/content/guide";
+import type { ExamView } from "@/content/localize";
+import { getT } from "@/i18n/ui";
 import { Art } from "./Art";
 import { Icon } from "./Icon";
 
-export function AllowBan({ allowed, banned }: { allowed: string[]; banned: string[] }) {
+export function AllowBan({ exam: e, locale }: { exam: ExamView; locale: string }) {
+  const t = getT(locale);
   return (
     <div className="grid overflow-hidden rounded-2xl md:grid-cols-2">
-      {[{ t: "Можно", l: allowed, ok: true, c: "bg-sun on-sun" }, { t: "Нельзя", l: banned, ok: false, c: "bg-white" }].map((s) => (
+      {[{ t: "Можно", l: e.allowed, a: e.art.allowed, ok: true, c: "bg-sun on-sun" }, { t: "Нельзя", l: e.banned, a: e.art.banned, ok: false, c: "bg-white" }].map((s) => (
         <div key={s.t} className={"p-6 sm:p-8 " + s.c}>
           <h3 className="flex items-center gap-3 text-xl">
             <span className={"flex h-8 w-8 items-center justify-center rounded-full text-white " + (s.ok ? "bg-accent" : "bg-danger")}><Icon name={s.ok ? "check" : "x"} size={18} /></span>
-            {s.t}
+            {t(s.t)}
           </h3>
           <ul className="mt-6 grid gap-5">
-            {s.l.map((x) => (<li key={x} className="group flex items-center gap-5 leading-snug"><Art name={artFor(x)} size={52} />{x}</li>))}
+            {s.l.map((x, i) => (<li key={x} className="group flex items-center gap-5 leading-snug"><Art name={s.a[i]} size={52} />{x}</li>))}
           </ul>
         </div>
       ))}
@@ -21,10 +23,10 @@ export function AllowBan({ allowed, banned }: { allowed: string[]; banned: strin
   );
 }
 
-export function Support() {
+export function Support({ support }: { support: typeof SUPPORT }) {
   return (
     <ol className="grid gap-px overflow-hidden rounded-2xl">
-      {SUPPORT.map((s, i) => (
+      {support.map((s, i) => (
         <li key={s.title} className={"group grid gap-4 p-6 sm:p-8 md:grid-cols-[15rem_1fr] md:gap-10 " + (i === 0 ? "bg-sun on-sun" : "bg-white")}>
           <div><Art name={i === 0 ? "house" : "cert"} size={64} /><h3 className="mt-4 text-xl">{s.title}</h3></div>
           <ul className="grid gap-2.5">

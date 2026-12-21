@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { PRICES_CHECKED, type Pricing } from "@/content/guide";
+import type { Pricing } from "@/content/guide";
+import { getT } from "@/i18n/ui";
 
-export function PriceBuilder({ pricing: p }: { pricing: Pricing }) {
+export function PriceBuilder({ pricing: p, checked, locale }: { pricing: Pricing; checked: string; locale: string }) {
+  const t = getT(locale);
   const [base, setBase] = useState(p.bases[0].id);
   const [on, setOn] = useState<string[]>([]);
   const b = p.bases.find((x) => x.id === base) ?? p.bases[0];
@@ -30,7 +32,7 @@ export function PriceBuilder({ pricing: p }: { pricing: Pricing }) {
         ) : null}
         {p.options.length ? (
           <fieldset>
-            <legend className="mb-3 font-bold">За доплату</legend>
+            <legend className="mb-3 font-bold">{t("За доплату")}</legend>
             <div className="grid gap-2">
               {p.options.map((o) => (
                 <label key={o.id} className="choice !items-start">
@@ -46,7 +48,7 @@ export function PriceBuilder({ pricing: p }: { pricing: Pricing }) {
           </fieldset>
         ) : null}
         <div>
-          <p className="mb-1 font-bold">Другие сборы</p>
+          <p className="mb-1 font-bold">{t("Другие сборы")}</p>
           <dl>
             {p.fees.map((f) => (
               <div key={f.label} className="flex items-baseline justify-between gap-6 border-b border-line py-3">
@@ -59,7 +61,7 @@ export function PriceBuilder({ pricing: p }: { pricing: Pricing }) {
       </div>
 
       <div className="receipt md:sticky md:top-24" aria-live="polite">
-        <p className="font-bold">Итого</p>
+        <p className="font-bold">{t("Итого")}</p>
         <p className="display mt-1 text-[3.25rem]">{money(total)}</p>
         <ul className="mt-4 border-t-2 border-dashed border-ink/30 pt-4 text-[0.95rem]">
           <li className="flex justify-between gap-3 py-1"><span>{b.label}</span><b>{money(b.price)}</b></li>
@@ -68,7 +70,7 @@ export function PriceBuilder({ pricing: p }: { pricing: Pricing }) {
           ))}
         </ul>
         <p className="mt-4 text-[0.95rem] font-semibold leading-snug">{p.tip}</p>
-        <p className="mt-4 text-sm leading-snug text-ink/70">Цена организатора, проверено: {PRICES_CHECKED}. Налог и точная сумма видны при оплате.</p>
+        <p className="mt-4 text-sm leading-snug text-ink/70">{t("Цена организатора, проверено")}: {checked}. {t("Налог и точная сумма видны при оплате.")}</p>
       </div>
     </div>
   );

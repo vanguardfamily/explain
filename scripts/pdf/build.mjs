@@ -14,6 +14,15 @@ const out = resolve(root, ".pdf-html");
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 for (const b of g.BOOKS) writeFileSync(`${out}/${basename(b.pdf, ".pdf")}.html`, book(b.lang));
-for (const page of g.PAGES)
-  for (const e of g.getExams(page.exams))
-    writeFileSync(`${out}/${basename(e.pdf, ".pdf")}.html`, deck(e, page, { ...g, ...art }, resolve(root, "public")));
+const kk = { ...(await import(resolve(root, "src/content/guide.kk.ts"))), ...(await import(resolve(root, "src/i18n/ui.ts"))) };
+const tr = (lang, v) =>
+  lang !== "kk" ? v : typeof v === "string" ? (kk.KK[v] ?? v) : Array.isArray(v) ? v.map((x) => tr(lang, x)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tr(lang, x)])) : v;
+for (const lang of ["ru", "kk"]) {
+  const t = (s, vars = {}) => Object.entries(vars).reduce((a, [k, v]) => a.replace(`{${k}}`, v), lang === "kk" ? (kk.UI_KK[s] ?? s) : s);
+  const texts = { ...tr(lang, { SUPPORT: g.SUPPORT, PRICES_CHECKED: g.PRICES_CHECKED, INDEPENDENT: g.INDEPENDENT }), CONTACTS: g.CONTACTS, ART: art.ART };
+  for (const page of g.PAGES)
+    for (const e of g.getExams(page.exams)) {
+      const view = { ...tr(lang, e), art: { allowed: e.allowed.map(art.artFor), banned: e.banned.map(art.artFor) } };
+      writeFileSync(`${out}/${basename(g.deckPdf(e.pdf, lang), ".pdf")}.html`, deck(view, page, texts, resolve(root, "public"), lang, t));
+    }
+}

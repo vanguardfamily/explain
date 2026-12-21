@@ -58,10 +58,6 @@ td:first-child{width:27mm;font-size:4.2mm}td:nth-child(2){width:36mm}td:last-chi
 
 const wave = Array.from({ length: 34 }, (_, i) => `<i style="height:${Math.round(12 + 88 * Math.abs(Math.sin(i * 0.62) * Math.cos(i * 0.17)))}%"></i>`).join("");
 const ul = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join("")}</ul>`;
-/* В Unbounded и Manrope нет казахских букв, поэтому у казахской версии другие шрифты. */
-const KK = `body{font-family:"Onest Variable",sans-serif}
-h1,h2,h3,.d{font-family:"Montserrat Variable",sans-serif;font-weight:900;letter-spacing:-.035em}
-.brand{font-family:"Unbounded Variable",sans-serif;font-weight:750}`;
 /* В тексте: *слово* жирным, /…/ транскрипция через [[…]]. */
 const f = (x) => x.replace(/\*(.+?)\*/g, '<span class="ex">$1</span>').replace(/\[\[(.+?)\]\]/g, '<span class="ipa">/$1/</span>');
 
@@ -91,5 +87,5 @@ export default (lang) => {
 <div class="plan">${t.p4.weeks.map(([h, l]) => `<div><h3>${h}</h3>${l.map((x) => `<p>${x}</p>`).join("")}<div class="days">${t.p4.parts.map((x) => `<i>${x}</i>`).join("")}</div></div>`).join("")}</div>
 <h3 style="margin-top:7mm">${t.p4.drillsTitle}</h3><ul class="drills">${t.p4.drills.map(([b, x]) => `<li><b>${b}</b><p>${x}</p></li>`).join("")}</ul>
 <div class="box dark"><h3>${t.p4.warm}</h3><div class="warm">${t.p4.min.map(([b, x]) => `<p><b>${b}</b>${x}</p>`).join("")}</div></div>${foot(5)}</section>`;
-  return head(css + (lang === "kk" ? KK : "")) + f(html) + "</body></html>";
+  return head(css, lang) + f(html) + "</body></html>";
 };

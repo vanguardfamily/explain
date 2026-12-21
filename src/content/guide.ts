@@ -116,14 +116,14 @@ export const PAGES: ExamPage[] = [
   {
     slug: "toefl",
     title: "TOEFL",
-    subtitle: "Из дома или в центре, около 2 часов",
+    subtitle: "Из дома или в центре, 2 часа",
     logos: [{ src: "/logos/toefl.svg", alt: "TOEFL" }],
     exams: ["toefl"],
   },
   {
     slug: "duolingo",
     title: "Duolingo",
-    subtitle: "Только из дома, около 1 часа",
+    subtitle: "Только из дома, 2 часа с проверкой",
     logos: [{ src: "/logos/duolingo-english-test.svg", alt: "Duolingo English Test" }],
     exams: ["det"],
   },
@@ -177,7 +177,7 @@ export const EXAMS: Exam[] = [
     name: "TOEFL iBT",
     lead: "Английский для университетов. С января 2026 года тест адаптивный и короче, баллы идут по шкале 1–6, рядом показывают привычные 0–120.",
     facts: [
-      { label: "Длительность", value: "≈ 2 часа" },
+      { label: "Длительность", value: "2 часа" },
       { label: "Результат", value: "≈ 3 дня" },
       { label: "Шкала", value: "1–6" },
       { label: "Действует", value: "2 года" },
@@ -387,7 +387,7 @@ export const EXAMS: Exam[] = [
     name: "Duolingo English Test",
     lead: "Самый быстрый экзамен по английскому: сдаёте из дома в любой день, задания подстраиваются под ваш уровень.",
     facts: [
-      { label: "Длительность", value: "≈ 1 час" },
+      { label: "Длительность", value: "2 часа с проверкой" },
       { label: "Результат", value: "до 48 часов" },
       { label: "Шкала", value: "10–160" },
       { label: "Действует", value: "2 года" },
@@ -527,8 +527,9 @@ export const EXAMS: Exam[] = [
       },
     ],
     allowed: [
-      "Документ, компьютер и телефон второй камерой",
-      "Короткая пауза, если вы остаётесь на месте и смотрите в экран",
+      "Документ",
+      "Компьютер",
+      "Телефон, если он работает второй камерой",
     ],
     banned: [
       "Заметки, бумага, ручка",
@@ -981,6 +982,9 @@ export const EXAMS: Exam[] = [
     after: ["Баллы Verbal и Quant видны сразу после теста", "Официальный результат через 8–10 дней", "Результат действует 5 лет"],
   },
 ];
+
+/** PDF презентации: русский файл без суффикса, казахский с -KZ. */
+export const deckPdf = (pdf: string, lang: string) => (lang === "kk" ? pdf.replace(".pdf", "-KZ.pdf") : pdf);
 
 export const getExams = (ids: string[]) => ids.map((id) => EXAMS.find((e) => e.id === id)!);
 

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { JetBrains_Mono, Manrope, Unbounded } from "next/font/google";
+import { JetBrains_Mono, Manrope, Montserrat, Onest, Unbounded } from "next/font/google";
 import "../globals.css";
 import { getDict } from "@/i18n/translations";
 import { LOCALES, DEFAULT_LOCALE, isLocale } from "@/lib/i18n";
@@ -16,6 +16,21 @@ const manrope = Manrope({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
   variable: "--font-manrope",
   display: "swap",
+});
+
+/* В Unbounded и Manrope нет казахских букв: для /kk берём похожие шрифты, где они есть. */
+const montserrat = Montserrat({
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
+  variable: "--font-montserrat",
+  display: "swap",
+  preload: false,
+});
+
+const onest = Onest({
+  subsets: ["latin", "cyrillic", "cyrillic-ext"],
+  variable: "--font-onest",
+  display: "swap",
+  preload: false,
 });
 
 const jetbrains = JetBrains_Mono({
@@ -83,7 +98,7 @@ export default async function RootLayout({
   return (
     <html
       lang={current}
-      className={`${unbounded.variable} ${manrope.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${unbounded.variable} ${manrope.variable} ${jetbrains.variable} ${montserrat.variable} ${onest.variable} h-full antialiased`}
     >
       <head>
         <script

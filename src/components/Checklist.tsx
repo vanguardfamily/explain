@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { CheckGroup } from "@/content/guide";
+import { getT } from "@/i18n/ui";
 
 const EVT = "ea-check";
 const read = (k: string) => { try { return localStorage.getItem(k) ?? "[]"; } catch { return "[]"; } };
@@ -11,8 +12,9 @@ const subscribe = (cb: () => void) => {
 };
 
 /* Отметки сохраняются на этом устройстве. */
-export function Checklist({ id, groups }: { id: string; groups: CheckGroup[] }) {
-  const key = "ea-check-" + id;
+export function Checklist({ id, groups, locale }: { id: string; groups: CheckGroup[]; locale: string }) {
+  const t = getT(locale);
+  const key = `ea-check-${id}-${locale}`;
   const done: string[] = JSON.parse(useSyncExternalStore(subscribe, () => read(key), () => "[]"));
   const all = groups.flatMap((g) => g.items);
   const n = all.filter((i) => done.includes(i)).length;
@@ -27,7 +29,7 @@ export function Checklist({ id, groups }: { id: string; groups: CheckGroup[] }) 
         <div className="h-3 flex-1 overflow-hidden rounded-full bg-paper">
           <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${(n / all.length) * 100}%` }} />
         </div>
-        <p className="font-bold" aria-live="polite">{n === all.length ? "Всё готово!" : `${n} из ${all.length}`}</p>
+        <p className="font-bold" aria-live="polite">{n === all.length ? t("Всё готово!") : t("{n} из {m}", { n, m: all.length })}</p>
       </div>
       <div className="mt-8 grid gap-8 md:grid-cols-3">
         {groups.map((g) => (

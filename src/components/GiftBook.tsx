@@ -1,14 +1,18 @@
-import { GIFT } from "@/content/guide";
+import { GIFT as RU } from "@/content/guide";
+import { tr } from "@/content/localize";
+import { getT } from "@/i18n/ui";
 
 const WAVE = [0.4, 0.8, 0.55, 1, 0.7, 0.45, 0.9, 0.6, 0.35, 0.75, 0.5, 0.95, 0.65, 0.4];
 
 /* Объёмная анимированная книга. Наведите — обложка откроется. */
-export function GiftBook({ small = false }: { small?: boolean }) {
+export function GiftBook({ small = false, locale }: { small?: boolean; locale: string }) {
+  const t = getT(locale);
+  const GIFT = tr(locale, RU);
   return (
     <div
       className="book-scene"
       style={small ? ({ ["--bw" as string]: "120px" } as React.CSSProperties) : undefined}
-      aria-label={`Книга «${GIFT.title} ${GIFT.titleLine2}»`}
+      aria-label={`${t("Книга")} «${GIFT.title} ${GIFT.titleLine2}»`}
       role="img"
     >
       <div className="book-glow" aria-hidden="true" />
@@ -23,14 +27,14 @@ export function GiftBook({ small = false }: { small?: boolean }) {
       <div className="book" aria-hidden="true">
         <div className="book-back" />
         <div className="book-spine">
-          <span>ГОВОРИ ЧИЩЕ · EXAMASSIST</span>
+          <span>{`${GIFT.title} ${GIFT.titleLine2}`.toUpperCase()} · EXAMASSIST</span>
         </div>
         <div className="book-edge" />
         <div className="book-edge-top" />
         <div className="book-page">
-          <h5>День 1</h5>
+          <h5>{t("День 1")}</h5>
           <p>
-            Звуки <span className="ipa">/θ/</span> и <span className="ipa">/ð/</span>: think, three, this, that.
+            {t("Звуки")} <span className="ipa">/θ/</span>, <span className="ipa">/ð/</span>: think, three, this, that.
           </p>
           <div className="lines">
             <i style={{ width: "92%" }} />
@@ -44,7 +48,7 @@ export function GiftBook({ small = false }: { small?: boolean }) {
         <div className="book-cover">
           <div className="book-cover-inside" />
           <div className="book-cover-front">
-            <span className="bk-tag">Произношение</span>
+            <span className="bk-tag">{t("Произношение")}</span>
             <p className="bk-title">
               {GIFT.title}
               <br />
