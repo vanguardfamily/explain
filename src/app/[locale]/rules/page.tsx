@@ -58,7 +58,7 @@ export default async function Rules({ params }: { params: Promise<{ locale: stri
           <div className="lg:pb-16">
           <Link href={to("/")} className="flex min-h-11 w-fit items-center gap-2 font-semibold text-paper/80 hover:text-sun"><Icon name="back" /> {t("На главную")}</Link>
           <h1 className="mt-6 max-w-3xl text-[clamp(1.75rem,4vw,3rem)]">{t("Правила онлайн-экзамена с проктором")}</h1>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-paper/85">{t("Общие требования для сдачи из дома, ниже отличия каждого теста.")}</p>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-paper/85">{t("Общие требования, ниже отличия каждого теста.")}</p>
           </div>
           <ExamScene label={t("Человек за пустым столом: шторы закрыты, телефон сбоку, дверь закрыта")} />
         </div>

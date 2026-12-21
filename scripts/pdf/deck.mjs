@@ -11,6 +11,7 @@ h2{font-size:38px;margin-bottom:10px}
 .cover{display:grid;grid-template-columns:1fr 400px;gap:56px;align-items:center;background:var(--forest);color:var(--paper)}
 .plate{display:inline-flex;height:62px;align-items:center;background:#fff;color:var(--ink);border-radius:16px;padding:0 20px;font-size:24px}
 .plate img{height:32px;max-width:220px}
+.onl{display:inline-block;margin-left:22px;font-size:22px;color:var(--sun);vertical-align:20px}
 .cover h1{font-size:68px;margin:30px 0 20px}
 .cover p{font-size:21px;line-height:1.5;color:#d9efc2}
 .ticket{background:var(--sun);color:var(--ink);border-radius:26px;position:relative}
@@ -81,9 +82,9 @@ export default function deck(e, page, { SUPPORT, PRICES_CHECKED, CONTACTS, INDEP
   const pic = (n) => `<svg viewBox="0 0 64 64">${ART[n].f.map((d) => `<path class="f" d="${d}"/>`).join("")}${[...ART[n].s, ...(ART[n].m ?? [])].map((d) => `<path d="${d}"/>`).join("")}</svg>`;
   const rules = (a, art) => a.map((x, i) => `<li>${pic(art[i])}<span>${x}</span></li>`).join("");
   const s = [];
-  s.push(`<section class="page cover"><div><span class="plate">${img}</span><h1>${e.name}</h1><p>${e.lead}</p></div>
+  s.push(`<section class="page cover"><div><span class="plate">${img}</span><b class="onl">${t("Онлайн-экзамен")}</b><h1>${e.name}</h1><p>${e.lead}</p></div>
   <div class="ticket"><div class="t"><b>ExamAssist</b><span class="d">${t("Главное за минуту")}</span></div><dl>${e.facts.map((f) => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join("")}</dl></div></section>`);
-  s.push(`<section class="page"><h2>${t("Как записаться на экзамен")}</h2><p class="sub">${t("Подготовьте")}: ${e.registration.prepare.map((x) => x[0].toLowerCase() + x.slice(1)).join("; ")}.</p>
+  s.push(`<section class="page"><h2>${t("Как записаться на онлайн-экзамен")}</h2><p class="sub">${t("Подготовьте")}: ${e.registration.prepare.map((x) => x[0].toLowerCase() + x.slice(1)).join("; ")}.</p>
   <ol class="steps">${e.registration.steps.map((x, i) => `<li><span class="n d">${i + 1}</span><b>${x.title}</b><p>${x.text}</p>${x.press ? `<span class="press">${x.press}</span>` : ""}</li>`).join("")}</ol>${foot()}</section>`);
   s.push(`<section class="page"><h2>${t("Что установить и проверить заранее")}</h2><p class="sub">${t("Не оставляйте это на день экзамена: на загрузку и проверку уходит время.")}</p>
   <div class="apps" style="grid-template-columns:repeat(${e.apps.length},1fr)">${e.apps.map((a) => `<div><h3>${a.name}</h3><span class="w">${a.when}</span><p>${a.what}</p><ol>${a.steps.map((x, i) => `<li data-n="${i + 1}">${x}</li>`).join("")}</ol></div>`).join("")}</div>${foot()}</section>`);

@@ -15,7 +15,7 @@ export const generateStaticParams = () => LOCALES.flatMap((locale) => PAGES.map(
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { exam, locale } = await params;
-  return { title: { absolute: `${getT(locale)("Как записаться на {x}", { x: PAGES.find((p) => p.slug === exam)?.title ?? "" })}, ExamAssist` } };
+  return { title: { absolute: `${getT(locale)("Как записаться на {x} онлайн", { x: PAGES.find((p) => p.slug === exam)?.title ?? "" })}, ExamAssist` } };
 }
 
 export default async function Registration({ params }: Props) {
@@ -31,7 +31,7 @@ export default async function Registration({ params }: Props) {
       <section className="forest">
         <div className="wrap pb-14 pt-4">
           <Link href={to(`/${page.slug}`)} className="flex min-h-11 w-fit items-center gap-2 font-semibold text-paper/80 hover:text-sun"><Icon name="back" /> {t("Гид по {x}", { x: page.title })}</Link>
-          <h1 className="mt-6 max-w-3xl text-[clamp(1.75rem,4vw,3rem)]">{t("Как записаться на {x}", { x: page.title })}</h1>
+          <h1 className="mt-6 max-w-3xl text-[clamp(1.75rem,4vw,3rem)]">{t("Как записаться на {x} онлайн", { x: page.title })}</h1>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-paper/85">{t("Идите по шагам на официальном сайте экзамена. Чёрная метка показывает, какую кнопку искать на сайте.")}</p>
           {list.length > 1 ? <div className="mt-6 flex gap-3">{list.map((e) => (<a key={e.id} href={"#" + e.id} className="btn btn-line">{e.short}</a>))}</div> : null}
         </div>

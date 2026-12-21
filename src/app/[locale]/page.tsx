@@ -16,11 +16,11 @@ import { waLink } from "@/lib/wa";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: { absolute: getT(locale)("Ваш гид по экзамену, ExamAssist") } };
+  return { title: { absolute: getT(locale)("Ваш гид по онлайн-экзамену, ExamAssist") } };
 }
 
 const PATH = [
-  ["calendar", "После брони", "Выберите дату вместе с техническим специалистом и запишитесь на экзамен"],
+  ["calendar", "После брони", "Выберите дату вместе с техническим специалистом и запишитесь на онлайн-экзамен"],
   ["apps", "Экзамен назначен", "Скачайте приложения и подтвердите личность"],
   ["play", "До экзамена", "Смотрите видео, разбирайте задания, приходите на пробный прогон"],
   ["list", "Накануне", "Проверьте технику и комнату по чеклисту"],
@@ -39,7 +39,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className="wrap grid gap-10 pb-16 pt-8 sm:pt-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:pb-24">
           <div className="lg:pt-6">
             <p className="flex items-center gap-2 font-bold text-sun"><Icon name="check" size={24} /> {t("Бронь подтверждена")}</p>
-            <h1 className="mt-4 text-[clamp(1.75rem,3.4vw,2.6rem)]">{t("Спасибо за доверие! Начнём с вашего экзамена")}</h1>
+            <h1 className="mt-4 text-[clamp(1.75rem,3.4vw,2.6rem)]">{t("Спасибо за доверие! Начнём с вашего онлайн-экзамена")}</h1>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-paper/85">{t("Выберите тест. Внутри запись, приложения, видео, правила и чеклист.")}</p>
             <a href="#gift" className="mt-9 flex w-fit items-center gap-6 rounded-2xl bg-accent-press py-5 pl-6 pr-7 transition-colors hover:bg-ink/40">
               <FlipBook />

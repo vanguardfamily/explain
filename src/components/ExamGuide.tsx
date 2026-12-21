@@ -47,7 +47,10 @@ export function ExamGuide({ page, list, support, checked, locale }: { page: Exam
           </div>
           <div className="mt-8 grid items-end gap-10 lg:grid-cols-[1fr_24rem]">
             <div>
-              {page.logos[0].src ? <ExamLogo logo={page.logos[0]} big /> : null}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                {page.logos[0].src ? <ExamLogo logo={page.logos[0]} big /> : null}
+                <span className="flex items-center gap-2 font-bold text-sun"><Icon name="computer" size={24} />{t("Онлайн-экзамен")}</span>
+              </div>
               <h1 className="mt-5 text-[clamp(2rem,4.6vw,3.4rem)]">{e.name}</h1>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-paper/85">{e.lead}</p>
               <div className="mt-7 flex flex-wrap gap-3">
@@ -140,7 +143,7 @@ export function ExamGuide({ page, list, support, checked, locale }: { page: Exam
           <div className="rounded-2xl bg-white p-6 sm:p-8"><Checklist id={e.id} groups={e.checklist} locale={locale} /></div>
         </Block>
 
-        <Block id="rules" title={t("Правила экзамена")} text={t("За нарушение результат могут аннулировать без возврата денег.")}>
+        <Block id="rules" title={t("Правила онлайн-экзамена")} text={t("За нарушение результат могут аннулировать без возврата денег.")}>
           <AllowBan exam={e} locale={locale} />
           <Link href={to("/rules")} className="mt-5 inline-flex items-center gap-1.5 font-bold text-accent underline underline-offset-4">{t("Что надеть и как подготовить комнату")}<Icon name="arrow" size={18} /></Link>
         </Block>

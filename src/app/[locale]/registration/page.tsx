@@ -11,7 +11,7 @@ import { isLocale, localPath } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: { absolute: `${getT(locale)("Как записаться на экзамен")}, ExamAssist` } };
+  return { title: { absolute: `${getT(locale)("Как записаться на онлайн-экзамен")}, ExamAssist` } };
 }
 
 export default async function RegistrationHub({ params }: { params: Promise<{ locale: string }> }) {
@@ -25,7 +25,7 @@ export default async function RegistrationHub({ params }: { params: Promise<{ lo
       <section className="forest">
         <div className="wrap grid gap-10 pb-16 pt-8 lg:grid-cols-2 lg:gap-16 lg:pb-24">
           <div>
-            <h1 className="text-[clamp(1.75rem,4vw,3rem)]">{t("На какой экзамен записываемся?")}</h1>
+            <h1 className="text-[clamp(1.75rem,4vw,3rem)]">{t("На какой онлайн-экзамен записываемся?")}</h1>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-paper/85">{t("Покажем каждый шаг: аккаунт, запись, подтверждение. Дату выбирайте вместе с техническим специалистом.")}</p>
           </div>
           <ul className="grid gap-3">
