@@ -3,6 +3,79 @@
  * Тексты меняйте здесь — страница соберётся сама.
  */
 
+/* Контакты: заполните instagram / telegram — кнопки появятся сами. */
+export const CONTACTS = {
+  instagram: "", // например "https://instagram.com/examassist"
+  telegram: "", // например "https://t.me/examassist"
+  website: "https://examassist.org",
+  websiteLabel: "examassist.org",
+};
+
+/* Страницы экзаменов: клиент выбирает одну из 4 кнопок на главной. */
+export interface ExamPage {
+  slug: string;
+  title: string;
+  subtitle: string;
+  exams: string[];
+  speaking?: "det" | "toefl";
+}
+
+export const PAGES: ExamPage[] = [
+  {
+    slug: "toefl",
+    title: "TOEFL",
+    subtitle: "iBT · формат 2026",
+    exams: ["toefl"],
+    speaking: "toefl",
+  },
+  {
+    slug: "duolingo",
+    title: "Duolingo",
+    subtitle: "English Test",
+    exams: ["det"],
+    speaking: "det",
+  },
+  {
+    slug: "csca",
+    title: "CSCA",
+    subtitle: "Поступление в Китай",
+    exams: ["csca"],
+  },
+  {
+    slug: "gmat-gre",
+    title: "GMAT / GRE",
+    subtitle: "MBA и магистратура",
+    exams: ["gmat", "gre"],
+  },
+];
+
+export const GIFT = {
+  title: "Speak Clear",
+  titleLine2: "in 21 Days",
+  subtitleEn: "The Fast-Track Pronunciation Method",
+  descriptionRu:
+    "Авторская книга ExamAssist: как заметно улучшить английское произношение за короткий срок. Пошаговая система с упражнениями — от отдельных звуков до уверенной, естественной речи.",
+  inside: [
+    "Звуки, которые выдают акцент: TH, L/R, W/V",
+    "Ударение в словах и фразах",
+    "Интонация вопроса и утверждения",
+    "Слитная речь (linked speech)",
+    "Shadowing: план на 21 день",
+    "Упражнения для Speaking на TOEFL и Duolingo",
+  ],
+  whatsappMessage: "Здравствуйте! Хочу получить подарок — книгу «Speak Clear in 21 Days».",
+};
+
+export const REFERRAL = {
+  amount: "10 000 ₸",
+  steps: [
+    "Расскажите о ExamAssist друзьям и знакомым",
+    "Человек приходит к нам по вашей рекомендации",
+    "Вы получаете 10 000 ₸ за каждого клиента",
+  ],
+  whatsappMessage: "Здравствуйте! Хочу стать партнёром ExamAssist и получать 10 000 ₸ за клиентов.",
+};
+
 export const STATS = [
   { value: "800+", label: "успешных кейсов" },
   { value: "100%", label: "результативность" },
@@ -225,13 +298,30 @@ export const BEFORE = [
   "Объясняем формат вопросов, стратегию ответов и процедуру прокторинга.",
 ];
 
-export const AFTER = [
-  { exam: "Duolingo", value: "в течение 48 часов" },
-  { exam: "TOEFL", value: "около 3 дней" },
-  { exam: "GMAT", value: "неофициальный балл — сразу" },
-  { exam: "GRE", value: "официальный — через 8–10 дней" },
-  { exam: "CSCA", value: "в течение 10 рабочих дней" },
-];
+export const AFTER: Record<string, { label: string; value: string }[]> = {
+  det: [
+    { label: "Результаты", value: "в течение 48 часов" },
+    { label: "Срок действия", value: "2 года" },
+    { label: "Отправка в вузы", value: "бесплатно" },
+  ],
+  toefl: [
+    { label: "Результаты", value: "около 3 дней" },
+    { label: "Шкала", value: "1–6 (+ 0–120)" },
+    { label: "Срок действия", value: "2 года" },
+  ],
+  gmat: [
+    { label: "Неофициальный балл", value: "сразу после теста" },
+    { label: "Срок действия", value: "5 лет" },
+  ],
+  gre: [
+    { label: "Официальные результаты", value: "через 8–10 дней" },
+    { label: "Срок действия", value: "5 лет" },
+  ],
+  csca: [
+    { label: "Результаты", value: "в течение 10 рабочих дней" },
+    { label: "Баллы", value: "0–100 за каждый предмет" },
+  ],
+};
 
 /* ---------- Speaking & Writing ---------- */
 

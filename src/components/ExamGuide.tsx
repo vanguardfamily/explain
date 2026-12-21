@@ -1,13 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { EXAMS, RULES } from "@/content/guide";
+import { EXAMS, RULES, type Exam } from "@/content/guide";
+import { StepLabel } from "./StepLabel";
 
 function Tabs({
+  list,
   value,
   onChange,
   label,
 }: {
+  list: Exam[];
   value: string;
   onChange: (id: string) => void;
   label: string;
@@ -18,7 +21,7 @@ function Tabs({
       aria-label={label}
       className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]"
     >
-      {EXAMS.map((e) => {
+      {list.map((e) => {
         const on = e.id === value;
         return (
           <button
@@ -39,15 +42,6 @@ function Tabs({
   );
 }
 
-function StepLabel({ n, children }: { n: string; children: React.ReactNode }) {
-  return (
-    <p className="label flex items-center gap-2 text-accent">
-      <span className="rounded-full bg-ink px-2 py-0.5 text-paper">{n}</span>
-      {children}
-    </p>
-  );
-}
-
 function Check() {
   return (
     <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" className="mt-0.5 shrink-0">
@@ -57,10 +51,12 @@ function Check() {
   );
 }
 
-/* Шаг 1 (экзамен) и шаг 2 (чеклист) — общий выбор экзамена. */
-export function ExamGuide() {
-  const [id, setId] = useState(EXAMS[0].id);
-  const exam = EXAMS.find((e) => e.id === id) ?? EXAMS[0];
+/* Шаг 1 (экзамен) и шаг 2 (чеклист); при нескольких экзаменах — общие вкладки. */
+export function ExamGuide({ examIds }: { examIds: string[] }) {
+  const list = EXAMS.filter((e) => examIds.includes(e.id));
+  const [id, setId] = useState(list[0].id);
+  const exam = list.find((e) => e.id === id) ?? list[0];
+  const multi = list.length > 1;
 
   return (
     <>
@@ -69,13 +65,16 @@ export function ExamGuide() {
         <div className="container-x">
           <StepLabel n="01">Шаг 1</StepLabel>
           <h2 className="mt-3 text-[clamp(1.85rem,3.5vw,3rem)]">Узнайте свой экзамен</h2>
-          <p className="mt-3 max-w-xl text-ink-soft">
-            Выберите экзамен — ниже появится всё главное о нём, а чеклист в следующем шаге подстроится под него.
-          </p>
-
-          <div className="mt-8">
-            <Tabs value={id} onChange={setId} label="Экзамен" />
-          </div>
+          {multi ? (
+            <>
+              <p className="mt-3 max-w-xl text-ink-soft">
+                Выберите экзамен — информация и чеклист ниже подстроятся под него.
+              </p>
+              <div className="mt-8">
+                <Tabs list={list} value={id} onChange={setId} label="Экзамен" />
+              </div>
+            </>
+          ) : null}
 
           <div className="mt-6 grid gap-6 lg:grid-cols-12">
             {/* overview */}
@@ -175,9 +174,11 @@ export function ExamGuide() {
           <StepLabel n="02">Шаг 2</StepLabel>
           <h2 className="mt-3 text-[clamp(1.85rem,3.5vw,3rem)]">Чеклист перед экзаменом</h2>
 
-          <div className="mt-8">
-            <Tabs value={id} onChange={setId} label="Чеклист для экзамена" />
-          </div>
+          {multi ? (
+            <div className="mt-8">
+              <Tabs list={list} value={id} onChange={setId} label="Чеклист для экзамена" />
+            </div>
+          ) : null}
 
           <div className="mt-6 grid gap-8 lg:grid-cols-12">
             <ul className="grid content-start gap-3 lg:col-span-6">
