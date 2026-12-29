@@ -26,6 +26,7 @@ export const TYPING_URL = "https://blindtyping.com";
 export const BOOKS = [
   { lang: "ru", label: "На русском", pdf: "/pdf/ExamAssist-Proiznoshenie-RU.pdf" },
   { lang: "kk", label: "На казахском", pdf: "/pdf/ExamAssist-Aitylym-KZ.pdf" },
+  { lang: "en", label: "На английском", pdf: "/pdf/ExamAssist-Pronunciation-EN.pdf" },
 ];
 
 export const INDEPENDENT =
@@ -982,8 +983,9 @@ export const EXAMS: Exam[] = [
   },
 ];
 
-/** PDF презентации: русский файл без суффикса, казахский с -KZ. */
-export const deckPdf = (pdf: string, lang: string) => (lang === "kk" ? pdf.replace(".pdf", "-KZ.pdf") : pdf);
+/** PDF презентации: русский файл без суффикса, казахский с -KZ, английский с -EN. */
+const SUFFIX: Record<string, string> = { kk: "-KZ", en: "-EN" };
+export const deckPdf = (pdf: string, lang: string) => pdf.replace(".pdf", `${SUFFIX[lang] ?? ""}.pdf`);
 
 export const getExams = (ids: string[]) => ids.map((id) => EXAMS.find((e) => e.id === id)!);
 

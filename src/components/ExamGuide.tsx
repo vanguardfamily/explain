@@ -23,6 +23,7 @@ const NAV = [
   ["support", "Сопровождение"],
   ["price", "Оплата"],
 ];
+const PDF_LANGS = [["ru", "RU"], ["kk", "KZ"], ["en", "EN"]];
 const DEVICE: Record<string, string> = { computer: "На компьютер", phone: "На телефон", account: "Для заметок" };
 
 export function ExamGuide({ page, list, support, checked, locale }: { page: ExamPage; list: ExamView[]; support: typeof SUPPORT; checked: string; locale: Locale }) {
@@ -58,8 +59,9 @@ export function ExamGuide({ page, list, support, checked, locale }: { page: Exam
               </div>
               <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
                 <p className="w-full font-bold sm:w-auto">{t("Презентация PDF")}</p>
-                <a href={deckPdf(e.pdf, "ru")} download className="btn btn-line !min-h-11 !px-4 !py-2"><Icon name="down" /> {locale === "kk" ? "Орысша" : "На русском"}</a>
-                <a href={deckPdf(e.pdf, "kk")} download className="btn btn-line !min-h-11 !px-4 !py-2"><Icon name="down" /> {locale === "kk" ? "Қазақша" : "На казахском"}</a>
+                {PDF_LANGS.map(([lang, label]) => (
+                  <a key={lang} href={deckPdf(e.pdf, lang)} download className="btn btn-line !min-h-11 !px-4 !py-2"><Icon name="down" /> {label}</a>
+                ))}
               </div>
             </div>
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl">

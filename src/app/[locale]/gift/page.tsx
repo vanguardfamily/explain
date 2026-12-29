@@ -39,7 +39,7 @@ export default async function Gift({ params }: { params: Promise<{ locale: strin
             <Link href={to("/")} className="flex min-h-11 w-fit items-center gap-2 font-semibold hover:underline"><Icon name="back" /> {t("На главную")}</Link>
             <p className="mt-6 font-bold">{t("Подарок от нас")}</p>
             <h1 className="mt-2 text-[clamp(2.1rem,5vw,3.6rem)]">{gift.title} {gift.titleLine2}</h1>
-            <p className="mt-4 max-w-lg text-lg leading-relaxed">{t("Авторская книга о том, как быстро сделать английскую речь понятной. Объяснения на русском или казахском, примеры на английском. Подходит для Speaking на TOEFL и Duolingo.")}</p>
+            <p className="mt-4 max-w-lg text-lg leading-relaxed">{t("Авторская книга о том, как быстро сделать английскую речь понятной. Объяснения на русском, казахском или английском, примеры на английском. Подходит для Speaking на TOEFL и Duolingo.")}</p>
             <p className="mt-7 font-bold">{t("Скачать PDF")}</p>
             <div className="mt-3 flex flex-wrap gap-3">{tr(locale, BOOKS).map((b) => (<a key={b.lang} href={b.pdf} download className="btn btn-forest"><Icon name="down" /> {b.label}</a>))}</div>
             <ul className="mt-8 grid gap-2.5">{gift.inside.map((x) => (<li key={x} className="flex gap-3 leading-snug"><Icon name="check" className="mt-0.5" />{x}</li>))}</ul>

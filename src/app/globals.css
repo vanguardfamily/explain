@@ -248,6 +248,7 @@ html[lang="kk"] {
   --font-manrope: var(--font-onest);
   --font-jetbrains: var(--font-onest);
 }
+a[lang="kk"] { font-family: var(--font-onest), sans-serif; }
 html[lang="kk"] :is(h1, h2, h3, .display, .bk-title) { font-weight: 850; }
 
 /* ---------- Рисунки и анимация ---------- */

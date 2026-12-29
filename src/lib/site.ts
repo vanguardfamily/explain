@@ -1,4 +1,5 @@
-import type { Locale } from "@/lib/i18n";
+/* Тексты прежнего сайта ниже есть только на ru и kk. */
+type Locale = "ru" | "kk";
 
 export const SITE = {
   name: "ExamAssist",

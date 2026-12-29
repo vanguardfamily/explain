@@ -46,8 +46,8 @@ td:first-child{width:27mm;font-size:4.2mm}td:nth-child(2){width:36mm}td:last-chi
 .plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm;margin-top:5mm}
 .plan>div{display:flex;flex-direction:column;background:var(--paper);border-radius:5mm;padding:5mm}
 .plan p{font-size:3.85mm;margin-bottom:1.6mm}
-.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6mm;margin-top:auto;padding-top:2mm}
-.days i{padding:1mm 0;border:.35mm solid var(--forest);border-radius:1.6mm;font-style:normal;font-weight:700;font-size:3.2mm;line-height:1.4;text-align:center;color:var(--forest);background:#fff}
+.days{display:grid;grid-template-columns:repeat(3,auto);gap:1.6mm;margin-top:auto;padding-top:2mm}
+.days i{padding:1mm 0;border:.35mm solid var(--forest);border-radius:1.6mm;font-style:normal;font-weight:700;font-size:2.8mm;line-height:1.4;text-align:center;color:var(--forest);background:#fff}
 .drills{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm;margin-top:3mm}
 .drills li{padding:2.6mm 0;border-bottom:.25mm solid var(--line)}
 .drills b{display:block;font-size:3.9mm}

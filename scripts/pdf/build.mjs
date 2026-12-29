@@ -14,11 +14,14 @@ const out = resolve(root, ".pdf-html");
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 for (const b of g.BOOKS) writeFileSync(`${out}/${basename(b.pdf, ".pdf")}.html`, book(b.lang));
-const kk = { ...(await import(resolve(root, "src/content/guide.kk.ts"))), ...(await import(resolve(root, "src/i18n/ui.ts"))) };
+const load = (p) => import(resolve(root, p));
+const [{ KK }, { EN }, { UI_KK, UI_EN }] = await Promise.all([load("src/content/guide.kk.ts"), load("src/content/guide.en.ts"), load("src/i18n/ui.ts")]);
+const DICT = { kk: KK, en: EN };
+const UI = { kk: UI_KK, en: UI_EN };
 const tr = (lang, v) =>
-  lang !== "kk" ? v : typeof v === "string" ? (kk.KK[v] ?? v) : Array.isArray(v) ? v.map((x) => tr(lang, x)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tr(lang, x)])) : v;
-for (const lang of ["ru", "kk"]) {
-  const t = (s, vars = {}) => Object.entries(vars).reduce((a, [k, v]) => a.replace(`{${k}}`, v), lang === "kk" ? (kk.UI_KK[s] ?? s) : s);
+  !DICT[lang] ? v : typeof v === "string" ? (DICT[lang][v] ?? v) : Array.isArray(v) ? v.map((x) => tr(lang, x)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tr(lang, x)])) : v;
+for (const lang of ["ru", "kk", "en"]) {
+  const t = (s, vars = {}) => Object.entries(vars).reduce((a, [k, v]) => a.replace(`{${k}}`, v), UI[lang]?.[s] ?? s);
   const texts = { ...tr(lang, { SUPPORT: g.SUPPORT, PRICES_CHECKED: g.PRICES_CHECKED, INDEPENDENT: g.INDEPENDENT }), CONTACTS: g.CONTACTS, ART: art.ART };
   for (const page of g.PAGES)
     for (const e of g.getExams(page.exams)) {
