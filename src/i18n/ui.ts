@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n";
 
 /* Подписи интерфейса: русская строка → казахская. Тексты экзаменов лежат в content/guide.kk.ts. */
 export const UI_KK: Record<string, string> = {
+  "Куда поставить второй телефон": "Екінші телефонды қайда қою керек",
   "Онлайн-экзамен": "Онлайн емтихан",
   "Инструменты": "Құралдар",
   "Как записаться на онлайн-экзамен": "Онлайн емтиханға қалай тіркелу керек",
@@ -158,6 +159,7 @@ export const UI_KK: Record<string, string> = {
 
 /* Русская строка → английская. */
 export const UI_EN: Record<string, string> = {
+  "Куда поставить второй телефон": "Where to put the second phone",
   "Онлайн-экзамен": "Online exam",
   "Инструменты": "Tools",
   "Как записаться на онлайн-экзамен": "How to register for the online exam",

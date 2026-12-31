@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Art } from "@/components/Art";
 import { Block } from "@/components/Block";
+import { CameraScheme } from "@/components/CameraScheme";
 import { ExamScene } from "@/components/ExamScene";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -65,7 +66,7 @@ export default async function Rules({ params }: { params: Promise<{ locale: stri
       </section>
       <Block title={t("Что надеть")}><Rows rows={WEAR} locale={locale} /></Block>
       <Block title={t("Комната и техника")} tone="bg-paper-deep"><Rows rows={ROOM} locale={locale} /></Block>
-      {examViews(locale, EXAMS.map((e) => e.id)).map((e, i) => (<Block key={e.id} title={e.short} tone={i % 2 ? "bg-paper-deep" : ""}><AllowBan exam={e} locale={locale} /></Block>))}
+      {examViews(locale, EXAMS.map((e) => e.id)).map((e, i) => (<Block key={e.id} title={e.short} tone={i % 2 ? "bg-paper-deep" : ""}><AllowBan exam={e} locale={locale} />{e.id === "csca" ? <CameraScheme locale={locale} /> : null}</Block>))}
       <Footer locale={locale} />
     </>
   );

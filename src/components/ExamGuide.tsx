@@ -7,6 +7,7 @@ import type { ExamView } from "@/content/localize";
 import { getT } from "@/i18n/ui";
 import { localPath, type Locale } from "@/lib/i18n";
 import { Block } from "./Block";
+import { CameraScheme } from "./CameraScheme";
 import { Checklist } from "./Checklist";
 import { ExamLogo } from "./ExamLogo";
 import { Icon } from "./Icon";
@@ -111,6 +112,7 @@ export function ExamGuide({ page, list, support, checked, locale }: { page: Exam
               </li>
             ))}
           </ol>
+          {e.id === "csca" ? <CameraScheme locale={locale} /> : null}
         </Block>
 
         <Block id="prep" tone="bg-paper-deep" title={t("Видео и материалы")} text={t("Посмотрите по порядку, начиная с первого.")}>
